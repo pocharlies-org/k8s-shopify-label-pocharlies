@@ -52,7 +52,7 @@ spec:
           lifecycle:
             preStop:
               exec: { command: ["/bin/sh", "-c", "sleep 10"] }
-          image: harbor.e-dani.com/homelab/skirmshop-labels-shopify-fulfillment-service@sha256:8622a0cbcd8210cb179defab0bf03617a548a9214ce26375345a6024d5808de2 # pin por digest — INFRA-1300: v2026.11.15.1 (skirmshop-labels, release 43674488640). C2 crane amd64: 62494646 -> 62506799 bytes (+12153, +0.02%: código de la release, capas base byte-idénticas b64ced2e).
+          image: harbor.e-dani.com/homelab/skirmshop-labels-shopify-fulfillment-service@sha256:29c2d0c7292325bf7bd4aeefe550904f191cfc0c9a4c12c8b0c9f30525af908e # pin por digest — SKIRM-769: v2026.12.01.2 (skirmshop-labels 2f6e3ea, Release Images 46662857956): el fulfillment de cada etiqueta va a su fulfillment order. Anterior: pin por digest — INFRA-1300: v2026.11.15.1 (skirmshop-labels, release 43674488640). C2 crane amd64: 62494646 -> 62506799 bytes (+12153, +0.02%: código de la release, capas base byte-idénticas b64ced2e).
           ports: [{ name: http, containerPort: 3000 }]
           env:
             - { name: PORT, value: "3000" }
