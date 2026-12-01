@@ -35,7 +35,7 @@ data:
       dsl: '1.0.0'
       namespace: skirmshop
       name: generate-shipment-label
-      version: '1.2.27'
+      version: '1.2.28'
       summary: |
         Full shipping saga for a paid Shopify order. Routes to UPS, Correos
         Express or Correos matriz, persists the label, updates
@@ -62,6 +62,12 @@ data:
             orderId:
               type: string
               pattern: '^gid://shopify/Order/\d+$'
+            # SKIRM-769: the FulfillmentOrder this shipment delivers (one per delivery of
+            # a split order). Forwarded to the fulfillment service so the Shopify
+            # fulfillment lands on THIS FO. Absent on a single-delivery order.
+            fulfillmentOrderId:
+              type: string
+              pattern: '^gid://shopify/FulfillmentOrder/\d+$'
             # SKIRM-227: Shopify order name (ORDxxxx), printed as the label reference.
             orderName:
               type: string
@@ -555,6 +561,9 @@ data:
                     shipmentId: '${ .shipmentId }'
                     correlationId: '${ .correlationId }'
                     carrier: '${ .routing.decision.carrier }'
+                    # SKIRM-769: fulfill THIS delivery's FO (null on a single-delivery
+                    # order, which the fulfillment service treats as "first open FO").
+                    fulfillmentOrderId: '${ .fulfillmentOrderId }'
                     trackingNumber: '${ if .routing.decision.carrier == "correos_express" then (.carrierConfirmed.data.cexCodigosUnicos[0] // .carrierConfirmed.data.trackingNumber) else .carrierConfirmed.data.trackingNumber end }'
                     trackingUrl: '${ if .routing.decision.carrier == "correos_express" then "https://s.correosexpress.com/SeguimientoSinCP/search?shippingNumber=" + (.carrierConfirmed.data.cexCodigosUnicos[0] // .carrierConfirmed.data.trackingNumber) else .carrierConfirmed.data.trackingUrl end }'
                     notifyCustomer: true
