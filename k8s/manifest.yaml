@@ -251,10 +251,8 @@ spec:
                 name: SHOPIFY_APP_URL,
                 value: "https://track.skirmshop.es/labels",
               }
-            - {
-                name: PUBLIC_TRACKING_URL_BASE,
-                value: "https://track.skirmshop.es/labels/track",
-              }
+            # SKIRM-791: customer links open inside the store (App Proxy); the same value in every Labels service, never from labels-secrets.
+            - { name: PUBLIC_TRACKING_URL_BASE, value: "https://www.skirmshop.es/apps/track" }
             - { name: PUBLIC_WHATSAPP_NUMBER_E164, value: "+34628534490" }
             - { name: PUBLIC_TELEGRAM_BOT_USERNAME, value: "SkirmshopTrackBot" }
             - { name: CORREOS_ENABLED, value: "true" } # Correos pickup ON (oficinas+Citypaq, PR #38): gate shopify-app (adapterBaseFor + consumidor del auto-swap recambios→Correos)

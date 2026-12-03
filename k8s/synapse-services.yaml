@@ -61,6 +61,8 @@ spec:
                 name: PG_URL,
                 value: "postgresql://$(DB_USER):$(DB_PASSWORD)@postgres-shared-rw.databases.svc.cluster.local:5432/labels",
               }
+            # SKIRM-791: customer links open inside the store (App Proxy); the same value in every Labels service, never from labels-secrets.
+            - { name: PUBLIC_TRACKING_URL_BASE, value: "https://www.skirmshop.es/apps/track" }
           envFrom: [{ secretRef: { name: labels-secrets } }]
           resources:
             requests: { cpu: 30m, memory: 64Mi }
@@ -325,6 +327,8 @@ spec:
                 name: PG_URL,
                 value: "postgresql://$(DB_USER):$(DB_PASSWORD)@postgres-shared-rw.databases.svc.cluster.local:5432/labels",
               }
+            # SKIRM-791: customer links open inside the store (App Proxy); the same value in every Labels service, never from labels-secrets.
+            - { name: PUBLIC_TRACKING_URL_BASE, value: "https://www.skirmshop.es/apps/track" }
             - { name: NOTIFICATIONS_ENABLED, value: "true" }
             - { name: EMAIL_ENABLED, value: "true" }
             - { name: PICKUP_EMAIL_ENABLED, value: "true" }
@@ -516,9 +520,10 @@ spec:
               }
             - { name: NATS_STREAM, value: "SHIPPING_EVENTS" }
             # Customer-notify fan-out (replaces the never-wired
-            # handle-tracking-event workflow). TRACK_TOKEN_SECRET +
-            # PUBLIC_TRACKING_URL_BASE arrive via labels-secrets.
+            # handle-tracking-event workflow). TRACK_TOKEN_SECRET arrives via labels-secrets.
             - { name: TRACKING_NOTIFY_ENABLED, value: "true" }
+            # SKIRM-791: customer links open inside the store (App Proxy); the same value in every Labels service, never from labels-secrets.
+            - { name: PUBLIC_TRACKING_URL_BASE, value: "https://www.skirmshop.es/apps/track" }
             # SKIRM-243: each Correos/CEX movement becomes a fulfillment event
             # on its Shopify Fulfillment (the order's «Fulfilled» card), via
             # labels-shopify-fulfillment-service:3005. Shopify's «Out for

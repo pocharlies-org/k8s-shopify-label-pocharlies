@@ -53,8 +53,10 @@ spec:
             - name: WHATSAPP_CONNECTOR_SHARED_SECRET
               valueFrom:
                 secretKeyRef: { name: labels-socialmedia-secrets, key: CONNECTOR_SHARED_SECRET }
-          # TRACK_TOKEN_SECRET + PUBLIC_TRACKING_URL_BASE (+ DB_USER/DB_PASSWORD
-          # for the PG_URL interpolation) come from labels-secrets.
+            # SKIRM-791: customer links open inside the store (App Proxy); the same value in every Labels service, never from labels-secrets.
+            - { name: PUBLIC_TRACKING_URL_BASE, value: "https://www.skirmshop.es/apps/track" }
+          # TRACK_TOKEN_SECRET (+ DB_USER/DB_PASSWORD for the PG_URL
+          # interpolation) come from labels-secrets.
           envFrom: [{ secretRef: { name: labels-secrets } }]
           resources:
             requests: { cpu: 20m, memory: 64Mi }
