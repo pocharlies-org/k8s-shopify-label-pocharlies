@@ -35,7 +35,7 @@ spec:
         - { key: role, operator: Equal, value: edge, effect: NoSchedule }
       containers:
         - name: telegram-optin-ingest
-          image: harbor.e-dani.com/homelab/skirmshop-labels-telegram-optin-ingest@sha256:da4e294c7f65880c6ec3bebce6f4c2fe21602ac4873ee21563572e3da5ca6613 # pin por digest — INFRA-1300: v2026.11.15.1 (skirmshop-labels, release 43674488640). C2 crane amd64: 59977225 -> 60003305 bytes (+26080, +0.04%: código de la release, capas base byte-idénticas b64ced2e).
+          image: harbor.e-dani.com/homelab/skirmshop-labels-telegram-optin-ingest@sha256:016207f9f4930cb4db542890800d564cfe2cd7e89a2561a19191311253457c7c # pin por digest — INFRA-1300: v2026.11.15.1 (skirmshop-labels, release 43674488640). C2 crane amd64: 59977225 -> 60003305 bytes (+26080, +0.04%: código de la release, capas base byte-idénticas b64ced2e). SKIRM-791: v2026.12.04.1 (skirmshop-labels abb3324, Release Images 47296852611).
           ports: [{ name: http, containerPort: 3000 }]
           env:
             - { name: PORT, value: "3000" }

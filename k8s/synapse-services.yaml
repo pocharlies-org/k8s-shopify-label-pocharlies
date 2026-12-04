@@ -318,7 +318,7 @@ spec:
       securityContext: { runAsUser: 1000, runAsGroup: 1000 }
       containers:
         - name: notification-dispatcher
-          image: harbor.e-dani.com/homelab/skirmshop-labels-notification-dispatcher@sha256:f36b35c51258d759c72628f782b24ce25b7449fbebbf40496bc6bdfd542bec9d # pin por digest — INFRA-1300: v2026.11.15.1 (skirmshop-labels, release 43674488640). C2 crane amd64: 60326431 -> 60337814 bytes (+11383, +0.02%: código de la release, capas base byte-idénticas b64ced2e).
+          image: harbor.e-dani.com/homelab/skirmshop-labels-notification-dispatcher@sha256:1a3f13654e3a96aea0c70e53511af4890b3ec299d6dfce65b736e6650b826c12 # pin por digest — INFRA-1300: v2026.11.15.1 (skirmshop-labels, release 43674488640). C2 crane amd64: 60326431 -> 60337814 bytes (+11383, +0.02%: código de la release, capas base byte-idénticas b64ced2e). SKIRM-791: v2026.12.04.1 (skirmshop-labels abb3324, Release Images 47296852611).
           ports: [{ name: http, containerPort: 3000 }]
           env:
             - { name: PORT, value: "3000" }
