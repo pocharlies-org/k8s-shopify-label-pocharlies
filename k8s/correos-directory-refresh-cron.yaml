@@ -31,7 +31,7 @@ spec:
             - name: trigger
               # Misma imagen que el Deployment labels-correos-adapter — bumpear
               # los dos digests A LA VEZ.
-              image: harbor.e-dani.com/homelab/skirmshop-labels-correos-adapter@sha256:03a8b80c9a1dd675a6306becdc0fd1004744acc662db6157448ebc2c99713482 # pin por digest — SKIRM-799: v2026.12.04.2 (skirmshop-labels, release 47336161788, revisión 1d6d957e). /rate rechaza destinos fuera de ES/PT (422 CORREOS_DESTINATION_UNSUPPORTED). Pin alineado con el despliegue labels-correos-adapter (misma imagen, se bumperan a la vez).
+              image: harbor.e-dani.com/homelab/skirmshop-labels-correos-adapter@sha256:a5dae7306a51ad69b3e7ab658101ac0d853e5d45dbd7e66b78d1b5e7933768b0 # pin por digest — SKIRM-791/SKIRM-798: v2026.12.04.3 (skirmshop-labels dee8231, Release Images 47406204164): nuevo diseño del seguimiento dentro del tema y contacto directo con la tienda. Anterior: pin por digest — SKIRM-799: v2026.12.04.2 (skirmshop-labels, release 47336161788, revisión 1d6d957e). /rate rechaza destinos fuera de ES/PT (422 CORREOS_DESTINATION_UNSUPPORTED). Pin alineado con el despliegue labels-correos-adapter (misma imagen, se bumperan a la vez).
               command: ["node", "-e"]
               args:
                 - >

@@ -47,7 +47,7 @@ spec:
           value: edge
       containers:
         - name: synapse-janitor
-          image: harbor.e-dani.com/homelab/skirmshop-labels-synapse-janitor@sha256:a93d5061fbb7a91f537f22bff4b775bb9b50758bc8ba417e64109ca342ae4b20 # pin por digest — INFRA-1300: v2026.11.15.1 (skirmshop-labels, release 43674488640). C2 crane amd64: 60181397 -> 60181357 bytes (baja 40, plano; capas base byte-idénticas b64ced2e).
+          image: harbor.e-dani.com/homelab/skirmshop-labels-synapse-janitor@sha256:bf941e0dd800c1fa5d799705e2e2fb4552070ab36edf467cd59c9ad0d56fe518 # pin por digest — SKIRM-791/SKIRM-798: v2026.12.04.3 (skirmshop-labels dee8231, Release Images 47406204164): nuevo diseño del seguimiento dentro del tema y contacto directo con la tienda. Anterior: pin por digest — INFRA-1300: v2026.11.15.1 (skirmshop-labels, release 43674488640). C2 crane amd64: 60181397 -> 60181357 bytes (baja 40, plano; capas base byte-idénticas b64ced2e).
           imagePullPolicy: IfNotPresent
           envFrom:
             - secretRef:

@@ -28,7 +28,7 @@ spec:
               # guards that stop the unbounded "new poll instance every 15 min" growth.
               # poll-tracking v1.3.1 publishes TrackingEventReceived through the
               # event gateway so tracking-ingestion persists carrier movement.
-              image: harbor.e-dani.com/homelab/skirmshop-labels-tracking-poll-scheduler@sha256:14450a692232598d42334c1b609c12a1e8b4c6123bc4e27874f643926600a033 # pin por digest — INFRA-1300: v2026.11.15.1 (skirmshop-labels, release 43674488640). C2 crane amd64: 56676079 -> 57551167 bytes (+875088, +1.5%: código de la release sobre v2026.10.21.8, capas base byte-idénticas b64ced2e).
+              image: harbor.e-dani.com/homelab/skirmshop-labels-tracking-poll-scheduler@sha256:27ad6c239abd58c46359dbe6a3697daee354402f9da78a096931f378fd417919 # pin por digest — SKIRM-791/SKIRM-798: v2026.12.04.3 (skirmshop-labels dee8231, Release Images 47406204164): nuevo diseño del seguimiento dentro del tema y contacto directo con la tienda. Anterior: pin por digest — INFRA-1300: v2026.11.15.1 (skirmshop-labels, release 43674488640). C2 crane amd64: 56676079 -> 57551167 bytes (+875088, +1.5%: código de la release sobre v2026.10.21.8, capas base byte-idénticas b64ced2e).
               env:
                 - { name: PG_URL, value: "postgresql://$(DB_USER):$(DB_PASSWORD)@postgres-shared-rw.databases.svc.cluster.local:5432/labels" }
                 - { name: SYNAPSE_API_URL, value: "http://labels-synapse-api.skirmshop.svc.cluster.local:8080" }
