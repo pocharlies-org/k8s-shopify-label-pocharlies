@@ -97,10 +97,26 @@ class Parse(unittest.TestCase):
             fs.parse_correos("Supl. combustible 45 %")
 
 
+def base_from(rel: str, value: float, effective: dt.date, source: str) -> str:
+    """Fichero real con los campos fuel normalizados a una base fija (mismo reparto de docs que decide).
+
+    El bot de fuel-sync reescribe estos ficheros el día 1 de cada mes: los tests no pueden depender
+    de los valores vigentes (SKIRM-792: en diciembre los 3 tests de Rewrite reventaban porque el
+    ref y la fecha del test ya estaban aplicados en el fichero). Al partir del fichero real se
+    sigue comprobando que los patrones de apply casan con el manifiesto de verdad."""
+    text = (ROOT / rel).read_text()
+    docs = text.split("\n---\n")
+    i = next(i for i, d in enumerate(docs) if '"fuel_surcharge_pct"' in d)
+    docs[i] = fs.apply(docs[i], value, effective, source, TODAY)
+    return "\n---\n".join(docs)
+
+
 class Rewrite(unittest.TestCase):
     def setUp(self):
-        self.cex = (ROOT / "k8s/cex-config.yaml").read_text()
-        self.correos = (ROOT / "k8s/correos-surcharges.yaml").read_text()
+        self.cex = base_from("k8s/cex-config.yaml", 11.8, dt.date(2026, 11, 1),
+                            "CEX tramo contractual - x - miteco:2026-09")
+        self.correos = base_from("k8s/correos-surcharges.yaml", 9.4, dt.date(2026, 10, 1),
+                                 "Correos matriz - base - gmail:base0")
 
     def test_cex_rewrites_only_fuel_doc(self):
         new = fs.decide(self.cex, "miteco:2026-10", 12.4, dt.date(2026, 12, 1), "CEX tramo contractual - x - miteco:2026-10", TODAY)
