@@ -45,14 +45,8 @@ spec:
                 name: PICKUP_REMINDER_ADMIN_BASE_URL,
                 value: "https://track.skirmshop.es/labels",
               }
-            - {
-                name: PICKUP_REMINDER_PICKUP_SELECTOR_URL_BASE,
-                value: "https://track.skirmshop.es/labels/track",
-              }
-            - {
-                name: PICKUP_REMINDER_PUBLIC_TRACKING_URL_BASE,
-                value: "https://track.skirmshop.es/labels/track",
-              }
+            # SKIRM-791: customer links open inside the store (App Proxy); the same value in every Labels service, never from labels-secrets.
+            - { name: PUBLIC_TRACKING_URL_BASE, value: "https://www.skirmshop.es/apps/track" }
             - { name: PICKUP_CUSTOMER_NOTIFICATIONS_ENABLED, value: "true" }
             - { name: PICKUP_CUSTOMER_REMINDER_DELAY_MINUTES, value: "2" }
             - { name: PICKUP_HOLD_RETRY_MINUTES, value: "2" }
