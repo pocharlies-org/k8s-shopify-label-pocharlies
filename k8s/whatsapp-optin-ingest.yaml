@@ -33,7 +33,7 @@ spec:
         - { key: role, operator: Equal, value: edge, effect: NoSchedule }
       containers:
         - name: whatsapp-optin-ingest
-          image: harbor.e-dani.com/homelab/skirmshop-labels-whatsapp-optin-ingest@sha256:2cf19800a6f6b602a093acf5a29f6b3aa3596a6ed3dfbe809637e93221e24a55 # pin por digest — INFRA-1300: v2026.11.15.1 (skirmshop-labels, release 43674488640). C2 crane amd64: 59972754 -> 59998998 bytes (+26244, +0.04%: código de la release, capas base byte-idénticas b64ced2e).
+          image: harbor.e-dani.com/homelab/skirmshop-labels-whatsapp-optin-ingest@sha256:4df8865bb22129abdf5685102814cff3946cd08b8ee7db513d3661c09664fe73 # pin por digest — SKIRM-791/SKIRM-798: v2026.12.04.3 (skirmshop-labels dee8231, Release Images 47406204164): nuevo diseño del seguimiento dentro del tema y contacto directo con la tienda. Anterior: pin por digest — INFRA-1300: v2026.11.15.1 (skirmshop-labels, release 43674488640). C2 crane amd64: 59972754 -> 59998998 bytes (+26244, +0.04%: código de la release, capas base byte-idénticas b64ced2e). SKIRM-791: v2026.12.04.1 (skirmshop-labels abb3324, Release Images 47296852611).
           ports: [{ name: http, containerPort: 3000 }]
           env:
             - { name: PORT, value: "3000" }

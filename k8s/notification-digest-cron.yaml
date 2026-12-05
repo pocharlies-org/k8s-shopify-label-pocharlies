@@ -120,7 +120,7 @@ spec:
           nodeSelector: { kubernetes.io/arch: amd64 }
           containers:
             - name: notification-digest
-              image: harbor.e-dani.com/homelab/skirmshop-labels-notification-dispatcher@sha256:f36b35c51258d759c72628f782b24ce25b7449fbebbf40496bc6bdfd542bec9d # pin por digest — INFRA-1300: v2026.11.15.1 (skirmshop-labels, release 43674488640), pin alineado con el despliegue notification-dispatcher (misma imagen).
+              image: harbor.e-dani.com/homelab/skirmshop-labels-notification-dispatcher@sha256:a814893954ab1da8e0c78ad78079ed17f7c3e8e440099b38d1f393742936a8cf # pin por digest — SKIRM-791/SKIRM-798: v2026.12.04.3 (skirmshop-labels dee8231, Release Images 47406204164): nuevo diseño del seguimiento dentro del tema y contacto directo con la tienda. Anterior: pin por digest — INFRA-1300: v2026.11.15.1 (skirmshop-labels, release 43674488640), pin alineado con el despliegue notification-dispatcher (misma imagen).
               command: ["node", "/digest/report.cjs"]
               env:
                 - { name: NODE_PATH, value: "/app/node_modules" }

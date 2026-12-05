@@ -52,7 +52,7 @@ spec:
           lifecycle:
             preStop:
               exec: { command: ["/bin/sh", "-c", "sleep 10"] }
-          image: harbor.e-dani.com/homelab/skirmshop-labels-shopify-fulfillment-service@sha256:29c2d0c7292325bf7bd4aeefe550904f191cfc0c9a4c12c8b0c9f30525af908e # pin por digest — SKIRM-769: v2026.12.01.2 (skirmshop-labels 2f6e3ea, Release Images 46662857956): el fulfillment de cada etiqueta va a su fulfillment order. Anterior: pin por digest — INFRA-1300: v2026.11.15.1 (skirmshop-labels, release 43674488640). C2 crane amd64: 62494646 -> 62506799 bytes (+12153, +0.02%: código de la release, capas base byte-idénticas b64ced2e).
+          image: harbor.e-dani.com/homelab/skirmshop-labels-shopify-fulfillment-service@sha256:476ba83e5fcb1fc7dcbc8b79a1040d0979ffe2a1fcbadd2ba3d79db1c96add71 # pin por digest — SKIRM-791/SKIRM-798: v2026.12.04.3 (skirmshop-labels dee8231, Release Images 47406204164): nuevo diseño del seguimiento dentro del tema y contacto directo con la tienda. Anterior: pin por digest — SKIRM-769: v2026.12.01.2 (skirmshop-labels 2f6e3ea, Release Images 46662857956): el fulfillment de cada etiqueta va a su fulfillment order. Anterior: pin por digest — INFRA-1300: v2026.11.15.1 (skirmshop-labels, release 43674488640). C2 crane amd64: 62494646 -> 62506799 bytes (+12153, +0.02%: código de la release, capas base byte-idénticas b64ced2e).
           ports: [{ name: http, containerPort: 3000 }]
           env:
             - { name: PORT, value: "3000" }
@@ -101,7 +101,7 @@ spec:
           lifecycle:
             preStop:
               exec: { command: ["/bin/sh", "-c", "sleep 10"] }
-          image: harbor.e-dani.com/homelab/skirmshop-labels-correos-express-adapter@sha256:3ef452b06b785ca5cffe5dbd45702a2f7bab6d55706d15c7364604b22d8ee443 # pin por digest — SKIRM-618: v2026.11.23.3 (skirmshop-labels, release 45290873532, revisión 71a70a2). Factura comercial en DAP: las aduanas las paga el destinatario.
+          image: harbor.e-dani.com/homelab/skirmshop-labels-correos-express-adapter@sha256:40ef075adb43d712feacd47c1b417ee838a9c464ccc740ed93dbb61690730131 # pin por digest — SKIRM-791/SKIRM-798: v2026.12.04.3 (skirmshop-labels dee8231, Release Images 47406204164): nuevo diseño del seguimiento dentro del tema y contacto directo con la tienda. Anterior: pin por digest — SKIRM-618: v2026.11.23.3 (skirmshop-labels, release 45290873532, revisión 71a70a2). Factura comercial en DAP: las aduanas las paga el destinatario.
           ports: [{ name: http, containerPort: 3000 }]
           env:
             - { name: PORT, value: "3000" }
@@ -181,7 +181,7 @@ spec:
         - { key: role, operator: Equal, value: edge, effect: NoSchedule }
       containers:
         - name: correos-adapter
-          image: harbor.e-dani.com/homelab/skirmshop-labels-correos-adapter@sha256:03a8b80c9a1dd675a6306becdc0fd1004744acc662db6157448ebc2c99713482 # pin por digest — SKIRM-799: v2026.12.04.2 (skirmshop-labels, release 47336161788, revisión 1d6d957e). /rate rechaza destinos fuera de ES/PT (422 CORREOS_DESTINATION_UNSUPPORTED).
+          image: harbor.e-dani.com/homelab/skirmshop-labels-correos-adapter@sha256:a5dae7306a51ad69b3e7ab658101ac0d853e5d45dbd7e66b78d1b5e7933768b0 # pin por digest — SKIRM-791/SKIRM-798: v2026.12.04.3 (skirmshop-labels dee8231, Release Images 47406204164): nuevo diseño del seguimiento dentro del tema y contacto directo con la tienda. Anterior: pin por digest — SKIRM-799: v2026.12.04.2 (skirmshop-labels, release 47336161788, revisión 1d6d957e). /rate rechaza destinos fuera de ES/PT (422 CORREOS_DESTINATION_UNSUPPORTED).
           ports: [{ name: http, containerPort: 3000 }]
           env:
             - { name: PORT, value: "3000" }
@@ -318,7 +318,7 @@ spec:
       securityContext: { runAsUser: 1000, runAsGroup: 1000 }
       containers:
         - name: notification-dispatcher
-          image: harbor.e-dani.com/homelab/skirmshop-labels-notification-dispatcher@sha256:f36b35c51258d759c72628f782b24ce25b7449fbebbf40496bc6bdfd542bec9d # pin por digest — INFRA-1300: v2026.11.15.1 (skirmshop-labels, release 43674488640). C2 crane amd64: 60326431 -> 60337814 bytes (+11383, +0.02%: código de la release, capas base byte-idénticas b64ced2e).
+          image: harbor.e-dani.com/homelab/skirmshop-labels-notification-dispatcher@sha256:a814893954ab1da8e0c78ad78079ed17f7c3e8e440099b38d1f393742936a8cf # pin por digest — SKIRM-791/SKIRM-798: v2026.12.04.3 (skirmshop-labels dee8231, Release Images 47406204164): nuevo diseño del seguimiento dentro del tema y contacto directo con la tienda. Anterior: pin por digest — INFRA-1300: v2026.11.15.1 (skirmshop-labels, release 43674488640). C2 crane amd64: 60326431 -> 60337814 bytes (+11383, +0.02%: código de la release, capas base byte-idénticas b64ced2e). SKIRM-791: v2026.12.04.1 (skirmshop-labels abb3324, Release Images 47296852611).
           ports: [{ name: http, containerPort: 3000 }]
           env:
             - { name: PORT, value: "3000" }
@@ -419,7 +419,7 @@ spec:
         - { key: role, operator: Equal, value: edge, effect: NoSchedule }
       containers:
         - name: event-projector
-          image: harbor.e-dani.com/homelab/skirmshop-labels-event-projector@sha256:3eab1075b63353b8d01c74b9a45818af8101036ee8a1301ddc4ea6f05143a920 # pin por digest — SKIRM-642: v2026.11.25.2 (skirmshop-labels c726eea, #310, Release Images 45585180297): la repetición de un escaneo del sondeo y un evento reentregado ya no llegan a Synapse como novedad. Anterior: SKIRM-642: v2026.11.25.1 (skirmshop-labels 67d337c, Release Images 45571245716): publica cada reclamación (abierta, estado, tracking de su envío) en POST /eventos del Synapse general. Anterior: INFRA-1300: v2026.11.15.1 (skirmshop-labels, release 43674488640). C2 crane amd64: 60362926 -> 60375769 bytes (+12843, +0.02%: código de la release, capas base byte-idénticas b64ced2e).
+          image: harbor.e-dani.com/homelab/skirmshop-labels-event-projector@sha256:68e2e4214281334360be432630b9a12a70e820dd1495578746a4ad0ca33a02a8 # pin por digest — SKIRM-791/SKIRM-798: v2026.12.04.3 (skirmshop-labels dee8231, Release Images 47406204164): nuevo diseño del seguimiento dentro del tema y contacto directo con la tienda. Anterior: pin por digest — SKIRM-642: v2026.11.25.2 (skirmshop-labels c726eea, #310, Release Images 45585180297): la repetición de un escaneo del sondeo y un evento reentregado ya no llegan a Synapse como novedad. Anterior: SKIRM-642: v2026.11.25.1 (skirmshop-labels 67d337c, Release Images 45571245716): publica cada reclamación (abierta, estado, tracking de su envío) en POST /eventos del Synapse general. Anterior: INFRA-1300: v2026.11.15.1 (skirmshop-labels, release 43674488640). C2 crane amd64: 60362926 -> 60375769 bytes (+12843, +0.02%: código de la release, capas base byte-idénticas b64ced2e).
           ports: [{ name: http, containerPort: 3000 }]
           env:
             - { name: PORT, value: "3000" }
@@ -506,7 +506,7 @@ spec:
         - { key: role, operator: Equal, value: edge, effect: NoSchedule }
       containers:
         - name: tracking-ingestion
-          image: harbor.e-dani.com/homelab/skirmshop-labels-tracking-ingestion@sha256:7919e3e38d418e835a0e778fd43797da9bb8a01142384a9849f073cb5d149b2a # pin por digest — INFRA-1300: v2026.11.15.1 (skirmshop-labels, release 43674488640). C2 crane amd64: 60449636 -> 60457627 bytes (+7991, +0.01%: código de la release, capas base byte-idénticas b64ced2e).
+          image: harbor.e-dani.com/homelab/skirmshop-labels-tracking-ingestion@sha256:f66b137af93f91ed1557a29db4a495cc15feaf9bf733a4309aa24f381c148b29 # pin por digest — SKIRM-791/SKIRM-798: v2026.12.04.3 (skirmshop-labels dee8231, Release Images 47406204164): nuevo diseño del seguimiento dentro del tema y contacto directo con la tienda. Anterior: pin por digest — INFRA-1300: v2026.11.15.1 (skirmshop-labels, release 43674488640). C2 crane amd64: 60449636 -> 60457627 bytes (+7991, +0.01%: código de la release, capas base byte-idénticas b64ced2e).
           ports: [{ name: http, containerPort: 3000 }]
           env:
             - { name: PORT, value: "3000" }
