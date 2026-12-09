@@ -224,7 +224,11 @@ spec:
             # CSI → emptyDir: el adapter auto-descarga el ZIP público de Correos
             # al arrancar + cada 24h, y el CronJob labels-correos-directory-refresh
             # fuerza un POST /service-points/refresh diario determinista.
-            - { name: CORREOS_DIRECTORY_MODE, value: "file" }
+            # hybrid (SKIRM-856): oficinas por la API del localizador de Correos
+            # (searchloc), que sí devuelve las de Madrid; el CSV de arriba es el
+            # respaldo y la fuente de los citypaq. "file" deja el comportamiento
+            # viejo; "webservice" elimina la dependencia del CSV.
+            - { name: CORREOS_DIRECTORY_MODE, value: "hybrid" }
             - {
                 name: CORREOS_DIRECTORY_DATA_PATH,
                 value: /data/correos-service-points.csv,
