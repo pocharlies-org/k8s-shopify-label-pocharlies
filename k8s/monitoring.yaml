@@ -67,6 +67,24 @@ spec:
       path: /metrics
       interval: 30s
 ---
+# SKIRM-884: JetStream consumer state from the prom-exporter sidecar of labels-nats-cluster
+# (nats-cluster.yaml). Without it a durable that stops consuming is invisible: on 11-12-2026
+# pickup-point-reminder stayed deaf six days with its pod Ready.
+apiVersion: operator.victoriametrics.com/v1beta1
+kind: VMPodScrape
+metadata:
+  name: labels-nats-cluster
+  namespace: skirmshop
+spec:
+  selector:
+    matchLabels:
+      app.kubernetes.io/instance: labels-nats-cluster
+      app.kubernetes.io/name: nats
+  podMetricsEndpoints:
+    - port: prom-metrics
+      path: /metrics
+      interval: 30s
+---
 apiVersion: operator.victoriametrics.com/v1beta1
 kind: VMRule
 metadata:
@@ -394,6 +412,41 @@ spec:
     # publica cada día si la vigencia de cada transportista es del mes (antes del día 8 vale
     # la del anterior) y fuel-sync.yml publica el resultado de cada run. Nombres `Labels*`:
     # la regla de correlación `labels-pipeline` de Keep abre el incidente.
+    # ── JetStream consumers (SKIRM-884, 18-12-2026) ──
+    # Every durable on labels-nats-cluster, not only tracking-ingestion: pickup-point-reminder and
+    # ops-edit-hold-reconciler had no metrics and the first one stayed deaf six days after a NATS
+    # restart. Names start with «Labels» so Keep's `labels-pipeline` rule opens the LBL incident.
+    - name: skirmshop-labels-jetstream
+      rules:
+        - alert: LabelsJetStreamConsumerStalled
+          expr: |
+            (
+              max by (stream_name, consumer_name) (jetstream_consumer_num_pending{namespace="skirmshop", is_consumer_leader="true"}) > 0
+              and on (stream_name, consumer_name)
+              max by (stream_name, consumer_name) (changes(jetstream_consumer_delivered_stream_seq{namespace="skirmshop", is_consumer_leader="true"}[30m])) == 0
+            )
+            or
+            (
+              max by (stream_name, consumer_name) (jetstream_consumer_num_ack_pending{namespace="skirmshop", is_consumer_leader="true"}) > 0
+              and on (stream_name, consumer_name)
+              max by (stream_name, consumer_name) (changes(jetstream_consumer_ack_floor_stream_seq{namespace="skirmshop", is_consumer_leader="true"}[30m])) == 0
+            )
+          for: 5m
+          labels:
+            severity: critical
+            area: labels
+          annotations:
+            summary: 'Consumidor JetStream {{ $labels.consumer_name }} parado con mensajes pendientes'
+            description: 'El durable {{ $labels.consumer_name }} de {{ $labels.stream_name }} tiene mensajes sin entregar o sin confirmar y no avanza desde hace 30 min. Su pod puede estar Running sin consumir (SKIRM-884): mirar sus logs y, si no hay `heartbeats-missed` ni errores, borrar el pod para que el Deployment lo recree.'
+        - alert: LabelsNatsMetricsMissing
+          expr: (count(gnatsd_varz_connections{namespace="skirmshop"}) or vector(0)) < 3 and on() (count(up) > 0)
+          for: 10m
+          labels:
+            severity: warning
+            area: labels
+          annotations:
+            summary: 'Faltan métricas de labels-nats-cluster'
+            description: 'Menos de 3 servidores de labels-nats-cluster publican métricas: el sidecar prom-exporter o el VMPodScrape labels-nats-cluster no funcionan y LabelsJetStreamConsumerStalled está ciega.'
     - name: skirmshop-labels-fuel
       rules:
         - alert: LabelsFuelSurchargeStale
