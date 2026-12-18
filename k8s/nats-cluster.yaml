@@ -208,6 +208,26 @@ spec:
           name: pid
         - mountPath: /etc/nats-config
           name: config
+      # SKIRM-884: the chart's promExporter container (nats 2.14.0, image 0.20.3) without -prefix, so the
+      # series keep the upstream names (gnatsd_varz_*, jetstream_consumer_*). Scraped by the
+      # labels-nats-cluster VMPodScrape in monitoring.yaml; feeds LabelsJetStreamConsumerStalled.
+      - args:
+        - -port=7777
+        - -varz
+        - -use_internal_server_id
+        - -jsz=consumers
+        - http://localhost:8222/
+        image: natsio/prometheus-nats-exporter:0.20.3
+        name: prom-exporter
+        ports:
+        - containerPort: 7777
+          name: prom-metrics
+        resources:
+          limits:
+            memory: 128Mi
+          requests:
+            cpu: 10m
+            memory: 32Mi
       enableServiceLinks: false
       nodeSelector:
         workload: core
