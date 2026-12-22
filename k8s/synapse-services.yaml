@@ -313,7 +313,8 @@ spec:
     metadata: { labels: { app: labels-notification-dispatcher } }
     spec:
       enableServiceLinks: false
-      nodeSelector: { kubernetes.io/arch: amd64 }
+      # INFRA-1897: el hostPath /etc/synapse/credentials solo existe en el nodo edge (sauvage); en otro, el pod no arranca.
+      nodeSelector: { kubernetes.io/arch: amd64, role: edge }
       tolerations:
         - { key: role, operator: Equal, value: edge, effect: NoSchedule }
       # Run as uid 1000 to read the host /etc/synapse/credentials/*.rmq.password
