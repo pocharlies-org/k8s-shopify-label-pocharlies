@@ -147,10 +147,17 @@ spec:
     metadata: { labels: { app: labels-shopify-app } }
     spec:
       enableServiceLinks: false
-      # SKIRM-609: ks5-cp-* solo admiten plano de control desde el 20-11 (SC-6094/SC-6096,
-      # taint control-plane + allowlist de Kyverno), y ovh-rbx dejó el pod Pending. atlantic
-      # (ovh-gra) mantiene la app fuera de sauvage, como quería 1374e63.
-      nodeSelector: { kubernetes.io/arch: amd64, region: ovh-gra }
+      # SKIRM-943: atlantic (ovh-gra) o sauvage (ovh-fr), decidido por Dani el 24-12.
+      # atlantic tiene la CPU reservada al 99 % y el pod de #222 estuvo 8 min Pending;
+      # sauvage está al ~45 % y se tolera su taint role=edge. ks5-cp-* (ovh-rbx) sigue
+      # fuera por el taint de plano de control (SKIRM-609); ubuntu no lleva label region.
+      nodeSelector: { kubernetes.io/arch: amd64 }
+      affinity:
+        nodeAffinity:
+          requiredDuringSchedulingIgnoredDuringExecution:
+            nodeSelectorTerms:
+              - matchExpressions:
+                  - { key: region, operator: In, values: [ovh-gra, ovh-fr] }
       tolerations:
         - { key: role, operator: Equal, value: edge, effect: NoSchedule }
       # Bound to the labels-shopify-app SA (defined below) so the admin
