@@ -888,6 +888,47 @@ spec:
   ports: [{ name: http, port: 8080, targetPort: 8080 }]
 ---
 ---
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: labels-synapse-runner-pod
+  namespace: skirmshop
+data:
+  # Plantilla de los pods runner que crea el operador (SKIRM-943). Sin ella nacían
+  # BestEffort y caían en atlantic, saturado: una etiqueta gastaba 7 s de CPU y
+  # esperaba ~33 s (cada expresión del workflow lanza un proceso jq).
+  # No es YAML de Kubernetes: el alpha1 la lee con su propio serializador. Claves en
+  # PascalCase, `operator` es OperatorProperty y las cantidades son decimales sin
+  # comillas. `cpu: 500m` lo tumba al arrancar; en camelCase la plantilla sale vacía
+  # y no se crea ningún runner. La lee solo al arrancar: un cambio pide reiniciarlo.
+  pod.yaml: |
+    Spec:
+      RestartPolicy: Never
+      EnableServiceLinks: false
+      NodeSelector:
+        kubernetes.io/arch: amd64
+      Affinity:
+        NodeAffinity:
+          # Preferencia y no requisito: sin sauvage, las etiquetas siguen saliendo.
+          PreferredDuringSchedulingIgnoredDuringExecution:
+            - Weight: 100
+              Preference:
+                MatchExpressions:
+                  - Key: kubernetes.io/hostname
+                    OperatorProperty: In
+                    Values: [sauvage]
+      Tolerations:
+        - { Key: role, OperatorProperty: Equal, Value: edge, Effect: NoSchedule }
+      Containers:
+        - Name: runner
+          Image: ghcr.io/serverlessworkflow/synapse/runner:1.0.0-alpha1
+          ImagePullPolicy: IfNotPresent
+          Ports:
+            - { Name: http, ContainerPort: 8080, Protocol: TCP }
+          Resources:
+            Requests: { cpu: 0.5, memory: 268435456.0 } # 256Mi; pico medido 130 MiB
+            Limits: { memory: 536870912.0 } # 512Mi
+---
 apiVersion: apps/v1
 kind: Deployment
 metadata:
@@ -993,7 +1034,10 @@ spec:
                 name: SYNAPSE_RUNTIME_K8S_SERVICE_ACCOUNT,
                 value: labels-synapse-operator,
               }
+            - { name: SYNAPSE_RUNTIME_K8S_POD, value: /runner/pod.yaml }
           envFrom: [{ secretRef: { name: labels-secrets } }]
+          volumeMounts:
+            - { name: runner-pod, mountPath: /runner, readOnly: true }
           resources:
             # 13-09-2026 (INFRA-42): p95 medido 162m. Request 30m→100m (infra-dotado).
             # SC-2637 (27-10-2026): working set medido 197-210 MiB sobre límite de
@@ -1006,6 +1050,8 @@ spec:
           configMap: { name: synapse-tokens }
         - name: workflows
           configMap: { name: labels-synapse-workflows }
+        - name: runner-pod
+          configMap: { name: labels-synapse-runner-pod }
 ---
 apiVersion: traefik.io/v1alpha1
 kind: Middleware
@@ -1039,9 +1085,10 @@ spec:
       - /labels-ups
 ---
 # deny-public: returns 403 for every source IP. Attached to a higher-priority
-# route that matches /labels/api/internal so the labels app's server-to-server
-# /api/internal/* endpoints (return-context PII, order-by-shipment, sync-vat-rates,
-# grounded-reply) cannot be reached through the public Traefik /labels ingress.
+# route that matches /labels/api/internal and /labels/api/agent so the labels app's
+# server-to-server endpoints (/api/internal/*: return-context PII, order-by-shipment,
+# sync-vat-rates, grounded-reply; /api/agent/*: order status, create/cancel/print a
+# label, SKIRM-943) cannot be reached through the public Traefik /labels ingress.
 # Mechanism: an ipAllowList whose sourceRange is the RFC 5737 TEST-NET-1 block
 # (192.0.2.0/24) — no real client or load-balancer/Cloudflare source IP can match,
 # so Traefik rejects (403) before the request reaches the app, regardless of XFF.
@@ -1070,7 +1117,7 @@ spec:
   entryPoints: [websecure]
   ingressClassName: traefik-edge
   routes:
-    - match: Host(`track.skirmshop.es`) && PathPrefix(`/labels/api/internal`)
+    - match: Host(`track.skirmshop.es`) && (PathPrefix(`/labels/api/internal`) || PathPrefix(`/labels/api/agent`))
       kind: Rule
       priority: 400
       middlewares:
@@ -1114,7 +1161,7 @@ spec:
   entryPoints: [websecure]
   ingressClassName: traefik-edge
   routes:
-    - match: Host(`skirmshop.e-dani.com`) && PathPrefix(`/labels/api/internal`)
+    - match: Host(`skirmshop.e-dani.com`) && (PathPrefix(`/labels/api/internal`) || PathPrefix(`/labels/api/agent`))
       kind: Rule
       priority: 400
       middlewares:
