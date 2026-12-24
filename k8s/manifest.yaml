@@ -768,9 +768,9 @@ spec:
     metadata: { labels: { app: labels-synapse-api } }
     spec:
       enableServiceLinks: false
-      nodeSelector: { kubernetes.io/arch: amd64 }
-      tolerations:
-        - { key: role, operator: Equal, value: edge, effect: NoSchedule }
+      # SKIRM-943: junto a Valkey (~1 ms), como el operador. Desde ubuntu cada llamada
+      # del runner costaba 166 ms, y una etiqueta hace 200.
+      nodeSelector: { kubernetes.io/arch: amd64, workload: core }
       containers:
         - name: synapse-api
           image: ghcr.io/serverlessworkflow/synapse/api:1.0.0-alpha1
