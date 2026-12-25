@@ -15,7 +15,7 @@ concurrency:
 
 jobs:
   deep-monitor-contract:
-    runs-on: arc-k8s
+    runs-on: arc-k8s-light
     steps:
       - uses: actions/checkout@v4
       - name: Test deep-monitor result/delivery separation
