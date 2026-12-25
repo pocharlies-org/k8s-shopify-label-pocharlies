@@ -1063,17 +1063,6 @@ spec:
 apiVersion: traefik.io/v1alpha1
 kind: Middleware
 metadata:
-  name: redirect-labels-ups-root
-  namespace: skirmshop
-spec:
-  redirectRegex:
-    regex: ^https?://skirmshop\.e-dani\.com(:[0-9]+)?/labels-ups$
-    replacement: https://skirmshop.e-dani.com/labels-ups/
-    permanent: true
----
-apiVersion: traefik.io/v1alpha1
-kind: Middleware
-metadata:
   name: strip-labels
   namespace: skirmshop
 spec:
@@ -1200,15 +1189,15 @@ spec:
   entryPoints: [websecure]
   ingressClassName: traefik-edge
   routes:
-    # NB: Traefik PathPrefix es un prefijo de string puro: PathPrefix(`/labels`)
-    # (labels-shopify-app, priority 300) también casa con /labels-ups/* y se
-    # llevaba el /labels-ups/health del blackbox (404 JSON de la app, con CSP
-    # de Shopify). 18-09: estos routers van por encima de ese 300.
-    - match: Host(`skirmshop.e-dani.com`) && Path(`/labels-ups`)
+    # SKIRM-970: el adaptador UPS no tiene autenticación propia (POST /shipments
+    # crea etiquetas de pago, GET /labels/* lleva PII). Desde fuera solo /health,
+    # que sondea el blackbox; el cluster usa el Service labels-ups-adapter:3002.
+    # La regla de deny se queda para que /labels-ups/* no caiga en otra ruta del host.
+    - match: Host(`skirmshop.e-dani.com`) && Path(`/labels-ups/health`)
       kind: Rule
       priority: 600
       middlewares:
-        - name: redirect-labels-ups-root
+        - name: strip-labels-ups
       services:
         - name: labels-ups-adapter
           port: 3002
@@ -1216,7 +1205,7 @@ spec:
       kind: Rule
       priority: 500
       middlewares:
-        - name: strip-labels-ups
+        - name: deny-public
       services:
         - name: labels-ups-adapter
           port: 3002
