@@ -1132,7 +1132,7 @@ spec:
       services:
         - name: labels-shopify-app
           port: 3004
-    - match: Host(`track.skirmshop.es`) && PathPrefix(`/labels`)
+    - match: Host(`track.skirmshop.es`) && (Path(`/labels`) || PathPrefix(`/labels/`))
       kind: Rule
       priority: 300
       middlewares:
@@ -1176,7 +1176,7 @@ spec:
       services:
         - name: labels-shopify-app
           port: 3004
-    - match: Host(`skirmshop.e-dani.com`) && PathPrefix(`/labels`)
+    - match: Host(`skirmshop.e-dani.com`) && (Path(`/labels`) || PathPrefix(`/labels/`))
       kind: Rule
       priority: 300
       middlewares:
