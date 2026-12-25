@@ -1121,7 +1121,7 @@ spec:
       services:
         - name: labels-shopify-app
           port: 3004
-    - match: Host(`track.skirmshop.es`) && PathPrefix(`/labels`)
+    - match: Host(`track.skirmshop.es`) && (Path(`/labels`) || PathPrefix(`/labels/`))
       kind: Rule
       priority: 300
       middlewares:
@@ -1165,7 +1165,17 @@ spec:
       services:
         - name: labels-shopify-app
           port: 3004
-    - match: Host(`skirmshop.e-dani.com`) && PathPrefix(`/labels`)
+    # La ruta heredada traefik-edge/edge-skirmshop-legacy-compat manda /labels-cex al
+    # adaptador CEX sin autenticación; la tapaba el PathPrefix(`/labels`) de esta app.
+    - match: Host(`skirmshop.e-dani.com`) && PathPrefix(`/labels-cex`)
+      kind: Rule
+      priority: 500
+      middlewares:
+        - name: deny-public
+      services:
+        - name: labels-correos-express-adapter
+          port: 3003
+    - match: Host(`skirmshop.e-dani.com`) && (Path(`/labels`) || PathPrefix(`/labels/`))
       kind: Rule
       priority: 300
       middlewares:
