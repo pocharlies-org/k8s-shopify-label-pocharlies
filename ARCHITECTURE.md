@@ -25,6 +25,8 @@ Un manifest por responsabilidad; CronJobs: `tracking-poll`, `notification-digest
 `ci.yml`, `release.yml`, `pr-review.yml`; ArgoCD lee `main`.
 
 ## Decisiones y trampas
+
+- `labels-ups-adapter` no tiene autenticación: en `skirmshop.e-dani.com` solo es público `/labels-ups/health`; el resto de `/labels-ups` da 403 (`deny-public`) y el cluster lo llama por su Service (SKIRM-970). Activar Track Alert de UPS (`UPS_TRACK_ALERT_CALLBACK_URL`, hoy sin valor) exige abrir `/labels-ups/track-alert`.
 - `OPS_TELEGRAM_ENABLED=false` y `CORREOS_ENABLED=true` en el Deployment de la app (gates de funcionalidad).
 - Informes `docs/*valkey*` documentan retención y limpieza de Valkey (2026-07-01).
 - Retirada del stack legacy: `docs/legacy-decommission-2026-05-22.md`.
