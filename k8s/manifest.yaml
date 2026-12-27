@@ -916,14 +916,22 @@ data:
         kubernetes.io/arch: amd64
       Affinity:
         NodeAffinity:
-          # Preferencia y no requisito: sin sauvage, las etiquetas siguen saliendo.
+          # Preferencia y no requisito: una etiqueta sale aunque no quepa en ks5.
+          # Junto a la API, el operador y Valkey. No sauvage: crear allí un
+          # contenedor tarda 3-41 s (p90, 24 a 27-12) contra <0,4 s en los demás.
           PreferredDuringSchedulingIgnoredDuringExecution:
             - Weight: 100
               Preference:
                 MatchExpressions:
-                  - Key: kubernetes.io/hostname
+                  - Key: workload
                     OperatorProperty: In
-                    Values: [sauvage]
+                    Values: [core]
+            - Weight: 50
+              Preference:
+                MatchExpressions:
+                  - Key: kubernetes.io/hostname
+                    OperatorProperty: NotIn
+                    Values: [sauvage, atlantic]
       Tolerations:
         - { Key: role, OperatorProperty: Equal, Value: edge, Effect: NoSchedule }
       Containers:
@@ -946,7 +954,11 @@ spec:
   strategy: { type: Recreate }
   selector: { matchLabels: { app: labels-synapse-operator } }
   template:
-    metadata: { labels: { app: labels-synapse-operator } }
+    metadata:
+      labels: { app: labels-synapse-operator }
+      # El operador lee la plantilla del runner solo al arrancar: cambiar este
+      # valor junto con ella lo reinicia.
+      annotations: { skirmshop.es/runner-pod: "2" }
     spec:
       enableServiceLinks: false
       serviceAccountName: labels-synapse-operator
