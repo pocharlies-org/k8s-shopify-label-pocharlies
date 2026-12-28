@@ -383,6 +383,10 @@ spec:
             - name: OPS_TELEGRAM_BOT_TOKEN
               valueFrom:
                 secretKeyRef: { name: labels-telegram-bot, key: bot_token }
+            # SC-8821: bearer de POST /notify.
+            - name: LABELS_NOTIFY_TOKEN
+              valueFrom:
+                secretKeyRef: { name: labels-notify.json, key: token }
           envFrom: [{ secretRef: { name: labels-secrets } }]
           resources:
             requests: { cpu: 20m, memory: 64Mi }
@@ -534,6 +538,10 @@ spec:
             # labels-shopify-fulfillment-service:3005. Shopify's «Out for
             # delivery»/«Delivered» emails are off: Labels already sends them.
             - { name: SHOPIFY_FULFILLMENT_EVENTS_ENABLED, value: "true" }
+            # SC-8821: bearer de POST /notify.
+            - name: LABELS_NOTIFY_TOKEN
+              valueFrom:
+                secretKeyRef: { name: labels-notify.json, key: token }
           envFrom: [{ secretRef: { name: labels-secrets } }]
           resources:
             requests: { cpu: 20m, memory: 64Mi }

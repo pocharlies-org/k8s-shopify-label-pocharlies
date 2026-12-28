@@ -200,7 +200,8 @@ spec:
             # Versión de process-return que lanza esa ruta (registrada por el PostSync, #86).
             # SC-5298: 1.2.3 con el ConfigMap labels-synapse-workflows a la vez (rama correos, SKIRM-447);
             # el registrar falla cerrado si imagen y ConfigMap no van juntos.
-            - { name: PROCESS_RETURN_WORKFLOW_VERSION, value: "1.2.3" }
+            # SC-8821: 1.2.4, /notify autenticado; va con el ConfigMap.
+            - { name: PROCESS_RETURN_WORKFLOW_VERSION, value: "1.2.4" }
             - { name: GROUNDED_REPLY_TENANT_ID, value: "807a4817-b73a-42ce-8954-8dd5dc80b751" }
             - { name: GROUNDED_REPLY_STORE_ID, value: "269d0560-9c16-4db8-86e4-52867efc1901" }
             - { name: GROUNDED_REPLY_BINDING_ID, value: "d9188e91-b282-4878-a24e-933611c94d84" }

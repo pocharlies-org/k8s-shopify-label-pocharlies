@@ -772,7 +772,7 @@ data:
       dsl: '1.0.0'
       namespace: skirmshop
       name: process-return
-      version: '1.2.3'
+      version: '1.2.4'
       summary: |
         Auto-generate a return label when ReturnRequested fires. UPS and Correos
         estándar branches run end-to-end (SKIRM-447: Correos returns are an envío
@@ -788,6 +788,12 @@ data:
         anything referenced from an endpoint. Switch cases must be mutually
         exclusive (the engine rejects multi-match): the default case carries
         no `when` at all.
+
+    use:
+      # LABELS_NOTIFY_TOKEN. The runtime mounts the k8s Secret of this name; its key
+      # (same name) is the file `bearer.use` reads: {"token": "..."}.
+      secrets:
+        - labels-notify.json
 
     input:
       schema:
@@ -1047,7 +1053,12 @@ data:
           call: http
           with:
             method: post
-            endpoint: http://labels-notification-dispatcher.skirmshop.svc.cluster.local:3007/notify
+            endpoint:
+              uri: http://labels-notification-dispatcher.skirmshop.svc.cluster.local:3007/notify
+              # Inline: the runner does not resolve named `use.authentications` references.
+              authentication:
+                bearer:
+                  use: labels-notify.json
             headers:
               content-type: application/json
               x-correlation-id: '${ .correlationId }'
@@ -1114,7 +1125,12 @@ data:
                 call: http
                 with:
                   method: post
-                  endpoint: http://labels-notification-dispatcher.skirmshop.svc.cluster.local:3007/notify
+                  endpoint:
+                    uri: http://labels-notification-dispatcher.skirmshop.svc.cluster.local:3007/notify
+                    # Inline: the runner does not resolve named `use.authentications` references.
+                    authentication:
+                      bearer:
+                        use: labels-notify.json
                   headers:
                     content-type: application/json
                     x-correlation-id: '${ .correlationId }'
