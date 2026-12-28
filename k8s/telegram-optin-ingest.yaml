@@ -53,6 +53,10 @@ spec:
               }
             # SKIRM-791: customer links open inside the store (App Proxy); the same value in every Labels service, never from labels-secrets.
             - { name: PUBLIC_TRACKING_URL_BASE, value: "https://www.skirmshop.es/apps/track" }
+            # SC-8821: bearer de POST /notify.
+            - name: LABELS_NOTIFY_TOKEN
+              valueFrom:
+                secretKeyRef: { name: labels-notify.json, key: token }
           # TRACK_TOKEN_SECRET (+ DB_USER/DB_PASSWORD for the PG_URL
           # interpolation) come from labels-secrets.
           envFrom: [{ secretRef: { name: labels-secrets } }]
