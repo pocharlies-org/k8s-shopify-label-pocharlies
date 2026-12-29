@@ -1,16 +1,25 @@
 #!/usr/bin/env python3
-"""Generate CEX rate table JSON from the contractual PDF (vigencia 2026).
+"""Generate CEX rate table JSON from the contractual PDF (vigencia 2026)
+plus the 2027 rows with the announced +4.5 % increase.
 
-Source: SKIRMSHOP - TARIFAS CEX 2026.pdf (cliente 269650001, vigencia
-01/01/2026 - 31/12/2026), attached by Gerardo Silva (CEX) to thread
-19d66bbc944cc694 on 2026-04-07.
+Source of the 2026 rows: SKIRMSHOP - TARIFAS CEX 2026.pdf (cliente 269650001,
+vigencia 01/01/2026 - 31/12/2026), attached by Gerardo Silva (CEX) to thread
+19d66bbc944cc694 on 2026-04-07. Each of those rows is also emitted with
+`validFrom` 2027-01-01T00:00:00+01:00 and every amount multiplied by 1.045
+(rounded half up to the cent), from CEX's 2026-11-30 email announcing the
+2027 tariff increase. The adapter picks the row in force per request
+(`ratesInForce`, SKIRM-1024), so both vintages live in the same table.
 
 Output schema matches CexRateTableEntrySchema in
 apps/correos-express-adapter/src/rating.ts.
 """
 import json
 import sys
+from decimal import ROUND_HALF_UP, Decimal
 from typing import Iterable
+
+UPLIFT_2027 = Decimal("1.045")
+VALID_FROM_2027 = "2027-01-01T00:00:00+01:00"
 
 # Weight tiers used across most products. Last entry is the "Hasta 9.999"
 # row with baseWeightKg + additionalKgCharge.
@@ -170,11 +179,25 @@ ISLAS_EXPRESS = {
 }
 
 
+def uplift_2027(amount: str) -> str:
+    """Apply the announced 2027 increase to a money string, rounded to the cent."""
+    return str((Decimal(amount) * UPLIFT_2027).quantize(Decimal("0.01"), rounding=ROUND_HALF_UP))
+
+
+def with_2027_validity(entry: dict) -> dict:
+    """Same row, in force from 2027-01-01 00:00 Europe/Madrid, +4.5 %."""
+    dated = {**entry, "totalCharges": uplift_2027(entry["totalCharges"])}
+    if "additionalKgCharge" in entry:
+        dated["additionalKgCharge"] = uplift_2027(entry["additionalKgCharge"])
+    dated["validFrom"] = VALID_FROM_2027
+    return dated
+
+
 def emit_entries(product: dict) -> Iterable[dict]:
     for zone_idx, (zone_id, _label) in enumerate(product["zones"]):
         service = product.get("service_by_zone", {}).get(zone_id, product["service"])
         for weight, prices in sorted(product["rows"].items()):
-            yield {
+            entry = {
                 "contractScope": "direct",
                 "service": service,
                 "zone": zone_id,
@@ -183,9 +206,11 @@ def emit_entries(product: dict) -> Iterable[dict]:
                 "currency": "EUR",
                 "transitDays": product["transit_days"],
             }
+            yield entry
+            yield with_2027_validity(entry)
         # Open-ended last row: "Hasta 9.999 (CadaKG Adicional)".
         max_weight = max(product["rows"].keys())
-        yield {
+        entry = {
             "contractScope": "direct",
             "service": service,
             "zone": zone_id,
@@ -196,6 +221,8 @@ def emit_entries(product: dict) -> Iterable[dict]:
             "currency": "EUR",
             "transitDays": product["transit_days"],
         }
+        yield entry
+        yield with_2027_validity(entry)
 
 
 def main() -> None:

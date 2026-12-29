@@ -1,10 +1,17 @@
 # Rate table extraído de "SKIRMSHOP - TARIFAS CEX 2026.pdf" (vigencia
 # 01/01/2026-31/12/2026, cliente 269650001) — adjunto del email de Gerardo
 # Silva De Colle del 2026-04-07 (thread gmail:19d66bbc944cc694).
+# La subida del 4,5 % anunciada por CEX (email de Gerardo Silva, 2026-11-30)
+# se aplica desde 2027-01-01 00:00 Europe/Madrid: cada fila lleva gemela con
+# `validFrom: "2027-01-01T00:00:00+01:00"` y sus importes (totalCharges y
+# additionalKgCharge) son los de 2026 × 1,045 redondeados a céntimo, todas
+# las filas de la tabla (SKIRM-1024). El adaptador elige en cada /rate la
+# fila vigente (ratesInForce); antes de esa fecha cotiza la fila 2026.
 #
-# 5 productos (sin Paq Ecommerce: ver el generador, SKIRM-424) = 252 filas. El adaptador re-lee
-# este fichero en cada llamada a /rate, así que un kubectl edit cm o un
-# patch desde el admin se ve en segundos sin reinicio del pod.
+# 5 productos (sin Paq Ecommerce: ver el generador, SKIRM-424) = 252 filas
+# de 2026 + 252 de 2027. El adaptador re-lee este fichero en cada llamada a
+# /rate, así que un kubectl edit cm o un patch desde el admin se ve en
+# segundos sin reinicio del pod.
 #
 # Schema validado contra apps/correos-express-adapter/src/rating.ts
 # CexRateTableEntrySchema. NO editar a mano sin volver a correr
@@ -16,8 +23,8 @@ metadata:
   namespace: skirmshop
   annotations:
     skirmshop.labels/source: SKIRMSHOP - TARIFAS CEX 2026.pdf
-    skirmshop.labels/loaded-at: "2026-05-28"
-    skirmshop.labels/contract-period: 2026-01-01/2026-12-31
+    skirmshop.labels/loaded-at: "2026-12-29"
+    skirmshop.labels/contract-period: "2026-01-01/2026-12-31 + 2027-01-01/2027-12-31 (+4,5 % desde 2027-01-01)"
     skirmshop.labels/client-code: "269650001"
     skirmshop.labels/source-thread: gmail:19d66bbc944cc694
 data:
@@ -36,12 +43,34 @@ data:
         "contractScope": "direct",
         "service": "EPAQ24",
         "zone": "provincial",
+        "maxWeightKg": 2,
+        "totalCharges": "4.43",
+        "currency": "EUR",
+        "transitDays": 1,
+        "validFrom": "2027-01-01T00:00:00+01:00"
+      },
+      {
+        "contractScope": "direct",
+        "service": "EPAQ24",
+        "zone": "provincial",
         "maxWeightKg": 9999,
         "totalCharges": "4.24",
         "baseWeightKg": 2,
         "additionalKgCharge": "0.41",
         "currency": "EUR",
         "transitDays": 1
+      },
+      {
+        "contractScope": "direct",
+        "service": "EPAQ24",
+        "zone": "provincial",
+        "maxWeightKg": 9999,
+        "totalCharges": "4.43",
+        "baseWeightKg": 2,
+        "additionalKgCharge": "0.43",
+        "currency": "EUR",
+        "transitDays": 1,
+        "validFrom": "2027-01-01T00:00:00+01:00"
       },
       {
         "contractScope": "direct",
@@ -56,12 +85,34 @@ data:
         "contractScope": "direct",
         "service": "EPAQ24",
         "zone": "regional",
+        "maxWeightKg": 2,
+        "totalCharges": "4.43",
+        "currency": "EUR",
+        "transitDays": 1,
+        "validFrom": "2027-01-01T00:00:00+01:00"
+      },
+      {
+        "contractScope": "direct",
+        "service": "EPAQ24",
+        "zone": "regional",
         "maxWeightKg": 9999,
         "totalCharges": "4.24",
         "baseWeightKg": 2,
         "additionalKgCharge": "0.41",
         "currency": "EUR",
         "transitDays": 1
+      },
+      {
+        "contractScope": "direct",
+        "service": "EPAQ24",
+        "zone": "regional",
+        "maxWeightKg": 9999,
+        "totalCharges": "4.43",
+        "baseWeightKg": 2,
+        "additionalKgCharge": "0.43",
+        "currency": "EUR",
+        "transitDays": 1,
+        "validFrom": "2027-01-01T00:00:00+01:00"
       },
       {
         "contractScope": "direct",
@@ -71,6 +122,16 @@ data:
         "totalCharges": "4.24",
         "currency": "EUR",
         "transitDays": 1
+      },
+      {
+        "contractScope": "direct",
+        "service": "EPAQ24",
+        "zone": "peninsula",
+        "maxWeightKg": 2,
+        "totalCharges": "4.43",
+        "currency": "EUR",
+        "transitDays": 1,
+        "validFrom": "2027-01-01T00:00:00+01:00"
       },
       {
         "contractScope": "direct",
@@ -86,11 +147,33 @@ data:
       {
         "contractScope": "direct",
         "service": "EPAQ24",
+        "zone": "peninsula",
+        "maxWeightKg": 9999,
+        "totalCharges": "4.43",
+        "baseWeightKg": 2,
+        "additionalKgCharge": "0.52",
+        "currency": "EUR",
+        "transitDays": 1,
+        "validFrom": "2027-01-01T00:00:00+01:00"
+      },
+      {
+        "contractScope": "direct",
+        "service": "EPAQ24",
         "zone": "peninsula_plus",
         "maxWeightKg": 2,
         "totalCharges": "4.24",
         "currency": "EUR",
         "transitDays": 1
+      },
+      {
+        "contractScope": "direct",
+        "service": "EPAQ24",
+        "zone": "peninsula_plus",
+        "maxWeightKg": 2,
+        "totalCharges": "4.43",
+        "currency": "EUR",
+        "transitDays": 1,
+        "validFrom": "2027-01-01T00:00:00+01:00"
       },
       {
         "contractScope": "direct",
@@ -102,6 +185,18 @@ data:
         "additionalKgCharge": "0.50",
         "currency": "EUR",
         "transitDays": 1
+      },
+      {
+        "contractScope": "direct",
+        "service": "EPAQ24",
+        "zone": "peninsula_plus",
+        "maxWeightKg": 9999,
+        "totalCharges": "4.43",
+        "baseWeightKg": 2,
+        "additionalKgCharge": "0.52",
+        "currency": "EUR",
+        "transitDays": 1,
+        "validFrom": "2027-01-01T00:00:00+01:00"
       },
       {
         "contractScope": "direct",
@@ -111,6 +206,16 @@ data:
         "totalCharges": "6.55",
         "currency": "EUR",
         "transitDays": 1
+      },
+      {
+        "contractScope": "direct",
+        "service": "EPAQ24",
+        "zone": "baleares",
+        "maxWeightKg": 2,
+        "totalCharges": "6.84",
+        "currency": "EUR",
+        "transitDays": 1,
+        "validFrom": "2027-01-01T00:00:00+01:00"
       },
       {
         "contractScope": "direct",
@@ -126,11 +231,33 @@ data:
       {
         "contractScope": "direct",
         "service": "EPAQ24",
+        "zone": "baleares",
+        "maxWeightKg": 9999,
+        "totalCharges": "6.84",
+        "baseWeightKg": 2,
+        "additionalKgCharge": "1.09",
+        "currency": "EUR",
+        "transitDays": 1,
+        "validFrom": "2027-01-01T00:00:00+01:00"
+      },
+      {
+        "contractScope": "direct",
+        "service": "EPAQ24",
         "zone": "canarias",
         "maxWeightKg": 2,
         "totalCharges": "6.55",
         "currency": "EUR",
         "transitDays": 1
+      },
+      {
+        "contractScope": "direct",
+        "service": "EPAQ24",
+        "zone": "canarias",
+        "maxWeightKg": 2,
+        "totalCharges": "6.84",
+        "currency": "EUR",
+        "transitDays": 1,
+        "validFrom": "2027-01-01T00:00:00+01:00"
       },
       {
         "contractScope": "direct",
@@ -146,11 +273,33 @@ data:
       {
         "contractScope": "direct",
         "service": "EPAQ24",
+        "zone": "canarias",
+        "maxWeightKg": 9999,
+        "totalCharges": "6.84",
+        "baseWeightKg": 2,
+        "additionalKgCharge": "1.31",
+        "currency": "EUR",
+        "transitDays": 1,
+        "validFrom": "2027-01-01T00:00:00+01:00"
+      },
+      {
+        "contractScope": "direct",
+        "service": "EPAQ24",
         "zone": "special",
         "maxWeightKg": 2,
         "totalCharges": "26.00",
         "currency": "EUR",
         "transitDays": 1
+      },
+      {
+        "contractScope": "direct",
+        "service": "EPAQ24",
+        "zone": "special",
+        "maxWeightKg": 2,
+        "totalCharges": "27.17",
+        "currency": "EUR",
+        "transitDays": 1,
+        "validFrom": "2027-01-01T00:00:00+01:00"
       },
       {
         "contractScope": "direct",
@@ -165,12 +314,34 @@ data:
       },
       {
         "contractScope": "direct",
+        "service": "EPAQ24",
+        "zone": "special",
+        "maxWeightKg": 9999,
+        "totalCharges": "27.17",
+        "baseWeightKg": 2,
+        "additionalKgCharge": "4.12",
+        "currency": "EUR",
+        "transitDays": 1,
+        "validFrom": "2027-01-01T00:00:00+01:00"
+      },
+      {
+        "contractScope": "direct",
         "service": "PAQ24",
         "zone": "provincial",
         "maxWeightKg": 2,
         "totalCharges": "4.24",
         "currency": "EUR",
         "transitDays": 1
+      },
+      {
+        "contractScope": "direct",
+        "service": "PAQ24",
+        "zone": "provincial",
+        "maxWeightKg": 2,
+        "totalCharges": "4.43",
+        "currency": "EUR",
+        "transitDays": 1,
+        "validFrom": "2027-01-01T00:00:00+01:00"
       },
       {
         "contractScope": "direct",
@@ -186,11 +357,33 @@ data:
       {
         "contractScope": "direct",
         "service": "PAQ24",
+        "zone": "provincial",
+        "maxWeightKg": 9999,
+        "totalCharges": "4.43",
+        "baseWeightKg": 2,
+        "additionalKgCharge": "0.43",
+        "currency": "EUR",
+        "transitDays": 1,
+        "validFrom": "2027-01-01T00:00:00+01:00"
+      },
+      {
+        "contractScope": "direct",
+        "service": "PAQ24",
         "zone": "regional",
         "maxWeightKg": 2,
         "totalCharges": "4.24",
         "currency": "EUR",
         "transitDays": 1
+      },
+      {
+        "contractScope": "direct",
+        "service": "PAQ24",
+        "zone": "regional",
+        "maxWeightKg": 2,
+        "totalCharges": "4.43",
+        "currency": "EUR",
+        "transitDays": 1,
+        "validFrom": "2027-01-01T00:00:00+01:00"
       },
       {
         "contractScope": "direct",
@@ -206,11 +399,33 @@ data:
       {
         "contractScope": "direct",
         "service": "PAQ24",
+        "zone": "regional",
+        "maxWeightKg": 9999,
+        "totalCharges": "4.43",
+        "baseWeightKg": 2,
+        "additionalKgCharge": "0.43",
+        "currency": "EUR",
+        "transitDays": 1,
+        "validFrom": "2027-01-01T00:00:00+01:00"
+      },
+      {
+        "contractScope": "direct",
+        "service": "PAQ24",
         "zone": "peninsula",
         "maxWeightKg": 2,
         "totalCharges": "4.24",
         "currency": "EUR",
         "transitDays": 1
+      },
+      {
+        "contractScope": "direct",
+        "service": "PAQ24",
+        "zone": "peninsula",
+        "maxWeightKg": 2,
+        "totalCharges": "4.43",
+        "currency": "EUR",
+        "transitDays": 1,
+        "validFrom": "2027-01-01T00:00:00+01:00"
       },
       {
         "contractScope": "direct",
@@ -226,11 +441,33 @@ data:
       {
         "contractScope": "direct",
         "service": "PAQ24",
+        "zone": "peninsula",
+        "maxWeightKg": 9999,
+        "totalCharges": "4.43",
+        "baseWeightKg": 2,
+        "additionalKgCharge": "0.52",
+        "currency": "EUR",
+        "transitDays": 1,
+        "validFrom": "2027-01-01T00:00:00+01:00"
+      },
+      {
+        "contractScope": "direct",
+        "service": "PAQ24",
         "zone": "peninsula_plus",
         "maxWeightKg": 2,
         "totalCharges": "4.24",
         "currency": "EUR",
         "transitDays": 1
+      },
+      {
+        "contractScope": "direct",
+        "service": "PAQ24",
+        "zone": "peninsula_plus",
+        "maxWeightKg": 2,
+        "totalCharges": "4.43",
+        "currency": "EUR",
+        "transitDays": 1,
+        "validFrom": "2027-01-01T00:00:00+01:00"
       },
       {
         "contractScope": "direct",
@@ -242,6 +479,18 @@ data:
         "additionalKgCharge": "0.50",
         "currency": "EUR",
         "transitDays": 1
+      },
+      {
+        "contractScope": "direct",
+        "service": "PAQ24",
+        "zone": "peninsula_plus",
+        "maxWeightKg": 9999,
+        "totalCharges": "4.43",
+        "baseWeightKg": 2,
+        "additionalKgCharge": "0.52",
+        "currency": "EUR",
+        "transitDays": 1,
+        "validFrom": "2027-01-01T00:00:00+01:00"
       },
       {
         "contractScope": "direct",
@@ -251,6 +500,16 @@ data:
         "totalCharges": "6.55",
         "currency": "EUR",
         "transitDays": 1
+      },
+      {
+        "contractScope": "direct",
+        "service": "PAQ24",
+        "zone": "baleares",
+        "maxWeightKg": 2,
+        "totalCharges": "6.84",
+        "currency": "EUR",
+        "transitDays": 1,
+        "validFrom": "2027-01-01T00:00:00+01:00"
       },
       {
         "contractScope": "direct",
@@ -266,11 +525,33 @@ data:
       {
         "contractScope": "direct",
         "service": "PAQ24",
+        "zone": "baleares",
+        "maxWeightKg": 9999,
+        "totalCharges": "6.84",
+        "baseWeightKg": 2,
+        "additionalKgCharge": "1.09",
+        "currency": "EUR",
+        "transitDays": 1,
+        "validFrom": "2027-01-01T00:00:00+01:00"
+      },
+      {
+        "contractScope": "direct",
+        "service": "PAQ24",
         "zone": "canarias",
         "maxWeightKg": 2,
         "totalCharges": "6.55",
         "currency": "EUR",
         "transitDays": 1
+      },
+      {
+        "contractScope": "direct",
+        "service": "PAQ24",
+        "zone": "canarias",
+        "maxWeightKg": 2,
+        "totalCharges": "6.84",
+        "currency": "EUR",
+        "transitDays": 1,
+        "validFrom": "2027-01-01T00:00:00+01:00"
       },
       {
         "contractScope": "direct",
@@ -285,12 +566,34 @@ data:
       },
       {
         "contractScope": "direct",
+        "service": "PAQ24",
+        "zone": "canarias",
+        "maxWeightKg": 9999,
+        "totalCharges": "6.84",
+        "baseWeightKg": 2,
+        "additionalKgCharge": "1.31",
+        "currency": "EUR",
+        "transitDays": 1,
+        "validFrom": "2027-01-01T00:00:00+01:00"
+      },
+      {
+        "contractScope": "direct",
         "service": "PORTUGAL",
         "zone": "portugal",
         "maxWeightKg": 2,
         "totalCharges": "10.23",
         "currency": "EUR",
         "transitDays": 1
+      },
+      {
+        "contractScope": "direct",
+        "service": "PORTUGAL",
+        "zone": "portugal",
+        "maxWeightKg": 2,
+        "totalCharges": "10.69",
+        "currency": "EUR",
+        "transitDays": 1,
+        "validFrom": "2027-01-01T00:00:00+01:00"
       },
       {
         "contractScope": "direct",
@@ -305,12 +608,34 @@ data:
       },
       {
         "contractScope": "direct",
+        "service": "PORTUGAL",
+        "zone": "portugal",
+        "maxWeightKg": 9999,
+        "totalCharges": "10.69",
+        "baseWeightKg": 2,
+        "additionalKgCharge": "2.05",
+        "currency": "EUR",
+        "transitDays": 1,
+        "validFrom": "2027-01-01T00:00:00+01:00"
+      },
+      {
+        "contractScope": "direct",
         "service": "PAQ24",
         "zone": "ceuta_melilla",
         "maxWeightKg": 2,
         "totalCharges": "18.55",
         "currency": "EUR",
         "transitDays": 1
+      },
+      {
+        "contractScope": "direct",
+        "service": "PAQ24",
+        "zone": "ceuta_melilla",
+        "maxWeightKg": 2,
+        "totalCharges": "19.38",
+        "currency": "EUR",
+        "transitDays": 1,
+        "validFrom": "2027-01-01T00:00:00+01:00"
       },
       {
         "contractScope": "direct",
@@ -326,11 +651,33 @@ data:
       {
         "contractScope": "direct",
         "service": "PAQ24",
+        "zone": "ceuta_melilla",
+        "maxWeightKg": 9999,
+        "totalCharges": "19.38",
+        "baseWeightKg": 2,
+        "additionalKgCharge": "2.36",
+        "currency": "EUR",
+        "transitDays": 1,
+        "validFrom": "2027-01-01T00:00:00+01:00"
+      },
+      {
+        "contractScope": "direct",
+        "service": "PAQ24",
         "zone": "andorra",
         "maxWeightKg": 2,
         "totalCharges": "16.95",
         "currency": "EUR",
         "transitDays": 1
+      },
+      {
+        "contractScope": "direct",
+        "service": "PAQ24",
+        "zone": "andorra",
+        "maxWeightKg": 2,
+        "totalCharges": "17.71",
+        "currency": "EUR",
+        "transitDays": 1,
+        "validFrom": "2027-01-01T00:00:00+01:00"
       },
       {
         "contractScope": "direct",
@@ -346,11 +693,33 @@ data:
       {
         "contractScope": "direct",
         "service": "PAQ24",
+        "zone": "andorra",
+        "maxWeightKg": 9999,
+        "totalCharges": "17.71",
+        "baseWeightKg": 2,
+        "additionalKgCharge": "2.04",
+        "currency": "EUR",
+        "transitDays": 1,
+        "validFrom": "2027-01-01T00:00:00+01:00"
+      },
+      {
+        "contractScope": "direct",
+        "service": "PAQ24",
         "zone": "gibraltar",
         "maxWeightKg": 2,
         "totalCharges": "45.39",
         "currency": "EUR",
         "transitDays": 1
+      },
+      {
+        "contractScope": "direct",
+        "service": "PAQ24",
+        "zone": "gibraltar",
+        "maxWeightKg": 2,
+        "totalCharges": "47.43",
+        "currency": "EUR",
+        "transitDays": 1,
+        "validFrom": "2027-01-01T00:00:00+01:00"
       },
       {
         "contractScope": "direct",
@@ -366,11 +735,33 @@ data:
       {
         "contractScope": "direct",
         "service": "PAQ24",
+        "zone": "gibraltar",
+        "maxWeightKg": 9999,
+        "totalCharges": "47.43",
+        "baseWeightKg": 2,
+        "additionalKgCharge": "1.20",
+        "currency": "EUR",
+        "transitDays": 1,
+        "validFrom": "2027-01-01T00:00:00+01:00"
+      },
+      {
+        "contractScope": "direct",
+        "service": "PAQ24",
         "zone": "special",
         "maxWeightKg": 2,
         "totalCharges": "26.00",
         "currency": "EUR",
         "transitDays": 1
+      },
+      {
+        "contractScope": "direct",
+        "service": "PAQ24",
+        "zone": "special",
+        "maxWeightKg": 2,
+        "totalCharges": "27.17",
+        "currency": "EUR",
+        "transitDays": 1,
+        "validFrom": "2027-01-01T00:00:00+01:00"
       },
       {
         "contractScope": "direct",
@@ -385,12 +776,34 @@ data:
       },
       {
         "contractScope": "direct",
+        "service": "PAQ24",
+        "zone": "special",
+        "maxWeightKg": 9999,
+        "totalCharges": "27.17",
+        "baseWeightKg": 2,
+        "additionalKgCharge": "4.12",
+        "currency": "EUR",
+        "transitDays": 1,
+        "validFrom": "2027-01-01T00:00:00+01:00"
+      },
+      {
+        "contractScope": "direct",
         "service": "PAQ14",
         "zone": "provincial",
         "maxWeightKg": 1,
         "totalCharges": "5.94",
         "currency": "EUR",
         "transitDays": 1
+      },
+      {
+        "contractScope": "direct",
+        "service": "PAQ14",
+        "zone": "provincial",
+        "maxWeightKg": 1,
+        "totalCharges": "6.21",
+        "currency": "EUR",
+        "transitDays": 1,
+        "validFrom": "2027-01-01T00:00:00+01:00"
       },
       {
         "contractScope": "direct",
@@ -405,10 +818,30 @@ data:
         "contractScope": "direct",
         "service": "PAQ14",
         "zone": "provincial",
+        "maxWeightKg": 2,
+        "totalCharges": "6.55",
+        "currency": "EUR",
+        "transitDays": 1,
+        "validFrom": "2027-01-01T00:00:00+01:00"
+      },
+      {
+        "contractScope": "direct",
+        "service": "PAQ14",
+        "zone": "provincial",
         "maxWeightKg": 3,
         "totalCharges": "6.60",
         "currency": "EUR",
         "transitDays": 1
+      },
+      {
+        "contractScope": "direct",
+        "service": "PAQ14",
+        "zone": "provincial",
+        "maxWeightKg": 3,
+        "totalCharges": "6.90",
+        "currency": "EUR",
+        "transitDays": 1,
+        "validFrom": "2027-01-01T00:00:00+01:00"
       },
       {
         "contractScope": "direct",
@@ -423,10 +856,30 @@ data:
         "contractScope": "direct",
         "service": "PAQ14",
         "zone": "provincial",
+        "maxWeightKg": 4,
+        "totalCharges": "7.25",
+        "currency": "EUR",
+        "transitDays": 1,
+        "validFrom": "2027-01-01T00:00:00+01:00"
+      },
+      {
+        "contractScope": "direct",
+        "service": "PAQ14",
+        "zone": "provincial",
         "maxWeightKg": 5,
         "totalCharges": "7.16",
         "currency": "EUR",
         "transitDays": 1
+      },
+      {
+        "contractScope": "direct",
+        "service": "PAQ14",
+        "zone": "provincial",
+        "maxWeightKg": 5,
+        "totalCharges": "7.48",
+        "currency": "EUR",
+        "transitDays": 1,
+        "validFrom": "2027-01-01T00:00:00+01:00"
       },
       {
         "contractScope": "direct",
@@ -441,10 +894,30 @@ data:
         "contractScope": "direct",
         "service": "PAQ14",
         "zone": "provincial",
+        "maxWeightKg": 10,
+        "totalCharges": "9.78",
+        "currency": "EUR",
+        "transitDays": 1,
+        "validFrom": "2027-01-01T00:00:00+01:00"
+      },
+      {
+        "contractScope": "direct",
+        "service": "PAQ14",
+        "zone": "provincial",
         "maxWeightKg": 15,
         "totalCharges": "11.39",
         "currency": "EUR",
         "transitDays": 1
+      },
+      {
+        "contractScope": "direct",
+        "service": "PAQ14",
+        "zone": "provincial",
+        "maxWeightKg": 15,
+        "totalCharges": "11.90",
+        "currency": "EUR",
+        "transitDays": 1,
+        "validFrom": "2027-01-01T00:00:00+01:00"
       },
       {
         "contractScope": "direct",
@@ -460,11 +933,33 @@ data:
       {
         "contractScope": "direct",
         "service": "PAQ14",
+        "zone": "provincial",
+        "maxWeightKg": 9999,
+        "totalCharges": "11.90",
+        "baseWeightKg": 15,
+        "additionalKgCharge": "0.43",
+        "currency": "EUR",
+        "transitDays": 1,
+        "validFrom": "2027-01-01T00:00:00+01:00"
+      },
+      {
+        "contractScope": "direct",
+        "service": "PAQ14",
         "zone": "regional",
         "maxWeightKg": 1,
         "totalCharges": "6.81",
         "currency": "EUR",
         "transitDays": 1
+      },
+      {
+        "contractScope": "direct",
+        "service": "PAQ14",
+        "zone": "regional",
+        "maxWeightKg": 1,
+        "totalCharges": "7.12",
+        "currency": "EUR",
+        "transitDays": 1,
+        "validFrom": "2027-01-01T00:00:00+01:00"
       },
       {
         "contractScope": "direct",
@@ -479,10 +974,30 @@ data:
         "contractScope": "direct",
         "service": "PAQ14",
         "zone": "regional",
+        "maxWeightKg": 2,
+        "totalCharges": "7.47",
+        "currency": "EUR",
+        "transitDays": 1,
+        "validFrom": "2027-01-01T00:00:00+01:00"
+      },
+      {
+        "contractScope": "direct",
+        "service": "PAQ14",
+        "zone": "regional",
         "maxWeightKg": 3,
         "totalCharges": "7.48",
         "currency": "EUR",
         "transitDays": 1
+      },
+      {
+        "contractScope": "direct",
+        "service": "PAQ14",
+        "zone": "regional",
+        "maxWeightKg": 3,
+        "totalCharges": "7.82",
+        "currency": "EUR",
+        "transitDays": 1,
+        "validFrom": "2027-01-01T00:00:00+01:00"
       },
       {
         "contractScope": "direct",
@@ -497,10 +1012,30 @@ data:
         "contractScope": "direct",
         "service": "PAQ14",
         "zone": "regional",
+        "maxWeightKg": 4,
+        "totalCharges": "8.17",
+        "currency": "EUR",
+        "transitDays": 1,
+        "validFrom": "2027-01-01T00:00:00+01:00"
+      },
+      {
+        "contractScope": "direct",
+        "service": "PAQ14",
+        "zone": "regional",
         "maxWeightKg": 5,
         "totalCharges": "8.05",
         "currency": "EUR",
         "transitDays": 1
+      },
+      {
+        "contractScope": "direct",
+        "service": "PAQ14",
+        "zone": "regional",
+        "maxWeightKg": 5,
+        "totalCharges": "8.41",
+        "currency": "EUR",
+        "transitDays": 1,
+        "validFrom": "2027-01-01T00:00:00+01:00"
       },
       {
         "contractScope": "direct",
@@ -515,10 +1050,30 @@ data:
         "contractScope": "direct",
         "service": "PAQ14",
         "zone": "regional",
+        "maxWeightKg": 10,
+        "totalCharges": "10.77",
+        "currency": "EUR",
+        "transitDays": 1,
+        "validFrom": "2027-01-01T00:00:00+01:00"
+      },
+      {
+        "contractScope": "direct",
+        "service": "PAQ14",
+        "zone": "regional",
         "maxWeightKg": 15,
         "totalCharges": "12.58",
         "currency": "EUR",
         "transitDays": 1
+      },
+      {
+        "contractScope": "direct",
+        "service": "PAQ14",
+        "zone": "regional",
+        "maxWeightKg": 15,
+        "totalCharges": "13.15",
+        "currency": "EUR",
+        "transitDays": 1,
+        "validFrom": "2027-01-01T00:00:00+01:00"
       },
       {
         "contractScope": "direct",
@@ -534,11 +1089,33 @@ data:
       {
         "contractScope": "direct",
         "service": "PAQ14",
+        "zone": "regional",
+        "maxWeightKg": 9999,
+        "totalCharges": "13.15",
+        "baseWeightKg": 15,
+        "additionalKgCharge": "0.47",
+        "currency": "EUR",
+        "transitDays": 1,
+        "validFrom": "2027-01-01T00:00:00+01:00"
+      },
+      {
+        "contractScope": "direct",
+        "service": "PAQ14",
         "zone": "peninsula",
         "maxWeightKg": 1,
         "totalCharges": "6.99",
         "currency": "EUR",
         "transitDays": 1
+      },
+      {
+        "contractScope": "direct",
+        "service": "PAQ14",
+        "zone": "peninsula",
+        "maxWeightKg": 1,
+        "totalCharges": "7.30",
+        "currency": "EUR",
+        "transitDays": 1,
+        "validFrom": "2027-01-01T00:00:00+01:00"
       },
       {
         "contractScope": "direct",
@@ -553,10 +1130,30 @@ data:
         "contractScope": "direct",
         "service": "PAQ14",
         "zone": "peninsula",
+        "maxWeightKg": 2,
+        "totalCharges": "7.69",
+        "currency": "EUR",
+        "transitDays": 1,
+        "validFrom": "2027-01-01T00:00:00+01:00"
+      },
+      {
+        "contractScope": "direct",
+        "service": "PAQ14",
+        "zone": "peninsula",
         "maxWeightKg": 3,
         "totalCharges": "7.69",
         "currency": "EUR",
         "transitDays": 1
+      },
+      {
+        "contractScope": "direct",
+        "service": "PAQ14",
+        "zone": "peninsula",
+        "maxWeightKg": 3,
+        "totalCharges": "8.04",
+        "currency": "EUR",
+        "transitDays": 1,
+        "validFrom": "2027-01-01T00:00:00+01:00"
       },
       {
         "contractScope": "direct",
@@ -571,10 +1168,30 @@ data:
         "contractScope": "direct",
         "service": "PAQ14",
         "zone": "peninsula",
+        "maxWeightKg": 4,
+        "totalCharges": "8.42",
+        "currency": "EUR",
+        "transitDays": 1,
+        "validFrom": "2027-01-01T00:00:00+01:00"
+      },
+      {
+        "contractScope": "direct",
+        "service": "PAQ14",
+        "zone": "peninsula",
         "maxWeightKg": 5,
         "totalCharges": "8.29",
         "currency": "EUR",
         "transitDays": 1
+      },
+      {
+        "contractScope": "direct",
+        "service": "PAQ14",
+        "zone": "peninsula",
+        "maxWeightKg": 5,
+        "totalCharges": "8.66",
+        "currency": "EUR",
+        "transitDays": 1,
+        "validFrom": "2027-01-01T00:00:00+01:00"
       },
       {
         "contractScope": "direct",
@@ -589,10 +1206,30 @@ data:
         "contractScope": "direct",
         "service": "PAQ14",
         "zone": "peninsula",
+        "maxWeightKg": 10,
+        "totalCharges": "11.09",
+        "currency": "EUR",
+        "transitDays": 1,
+        "validFrom": "2027-01-01T00:00:00+01:00"
+      },
+      {
+        "contractScope": "direct",
+        "service": "PAQ14",
+        "zone": "peninsula",
         "maxWeightKg": 15,
         "totalCharges": "12.90",
         "currency": "EUR",
         "transitDays": 1
+      },
+      {
+        "contractScope": "direct",
+        "service": "PAQ14",
+        "zone": "peninsula",
+        "maxWeightKg": 15,
+        "totalCharges": "13.48",
+        "currency": "EUR",
+        "transitDays": 1,
+        "validFrom": "2027-01-01T00:00:00+01:00"
       },
       {
         "contractScope": "direct",
@@ -608,11 +1245,33 @@ data:
       {
         "contractScope": "direct",
         "service": "PAQ14",
+        "zone": "peninsula",
+        "maxWeightKg": 9999,
+        "totalCharges": "13.48",
+        "baseWeightKg": 15,
+        "additionalKgCharge": "0.54",
+        "currency": "EUR",
+        "transitDays": 1,
+        "validFrom": "2027-01-01T00:00:00+01:00"
+      },
+      {
+        "contractScope": "direct",
+        "service": "PAQ14",
         "zone": "peninsula_plus",
         "maxWeightKg": 1,
         "totalCharges": "7.43",
         "currency": "EUR",
         "transitDays": 1
+      },
+      {
+        "contractScope": "direct",
+        "service": "PAQ14",
+        "zone": "peninsula_plus",
+        "maxWeightKg": 1,
+        "totalCharges": "7.76",
+        "currency": "EUR",
+        "transitDays": 1,
+        "validFrom": "2027-01-01T00:00:00+01:00"
       },
       {
         "contractScope": "direct",
@@ -627,10 +1286,30 @@ data:
         "contractScope": "direct",
         "service": "PAQ14",
         "zone": "peninsula_plus",
+        "maxWeightKg": 2,
+        "totalCharges": "8.13",
+        "currency": "EUR",
+        "transitDays": 1,
+        "validFrom": "2027-01-01T00:00:00+01:00"
+      },
+      {
+        "contractScope": "direct",
+        "service": "PAQ14",
+        "zone": "peninsula_plus",
         "maxWeightKg": 3,
         "totalCharges": "8.14",
         "currency": "EUR",
         "transitDays": 1
+      },
+      {
+        "contractScope": "direct",
+        "service": "PAQ14",
+        "zone": "peninsula_plus",
+        "maxWeightKg": 3,
+        "totalCharges": "8.51",
+        "currency": "EUR",
+        "transitDays": 1,
+        "validFrom": "2027-01-01T00:00:00+01:00"
       },
       {
         "contractScope": "direct",
@@ -645,10 +1324,30 @@ data:
         "contractScope": "direct",
         "service": "PAQ14",
         "zone": "peninsula_plus",
+        "maxWeightKg": 4,
+        "totalCharges": "8.90",
+        "currency": "EUR",
+        "transitDays": 1,
+        "validFrom": "2027-01-01T00:00:00+01:00"
+      },
+      {
+        "contractScope": "direct",
+        "service": "PAQ14",
+        "zone": "peninsula_plus",
         "maxWeightKg": 5,
         "totalCharges": "8.80",
         "currency": "EUR",
         "transitDays": 1
+      },
+      {
+        "contractScope": "direct",
+        "service": "PAQ14",
+        "zone": "peninsula_plus",
+        "maxWeightKg": 5,
+        "totalCharges": "9.20",
+        "currency": "EUR",
+        "transitDays": 1,
+        "validFrom": "2027-01-01T00:00:00+01:00"
       },
       {
         "contractScope": "direct",
@@ -663,10 +1362,30 @@ data:
         "contractScope": "direct",
         "service": "PAQ14",
         "zone": "peninsula_plus",
+        "maxWeightKg": 10,
+        "totalCharges": "11.42",
+        "currency": "EUR",
+        "transitDays": 1,
+        "validFrom": "2027-01-01T00:00:00+01:00"
+      },
+      {
+        "contractScope": "direct",
+        "service": "PAQ14",
+        "zone": "peninsula_plus",
         "maxWeightKg": 15,
         "totalCharges": "13.23",
         "currency": "EUR",
         "transitDays": 1
+      },
+      {
+        "contractScope": "direct",
+        "service": "PAQ14",
+        "zone": "peninsula_plus",
+        "maxWeightKg": 15,
+        "totalCharges": "13.83",
+        "currency": "EUR",
+        "transitDays": 1,
+        "validFrom": "2027-01-01T00:00:00+01:00"
       },
       {
         "contractScope": "direct",
@@ -682,11 +1401,33 @@ data:
       {
         "contractScope": "direct",
         "service": "PAQ14",
+        "zone": "peninsula_plus",
+        "maxWeightKg": 9999,
+        "totalCharges": "13.83",
+        "baseWeightKg": 15,
+        "additionalKgCharge": "0.68",
+        "currency": "EUR",
+        "transitDays": 1,
+        "validFrom": "2027-01-01T00:00:00+01:00"
+      },
+      {
+        "contractScope": "direct",
+        "service": "PAQ14",
         "zone": "baleares_minor",
         "maxWeightKg": 1,
         "totalCharges": "10.61",
         "currency": "EUR",
         "transitDays": 1
+      },
+      {
+        "contractScope": "direct",
+        "service": "PAQ14",
+        "zone": "baleares_minor",
+        "maxWeightKg": 1,
+        "totalCharges": "11.09",
+        "currency": "EUR",
+        "transitDays": 1,
+        "validFrom": "2027-01-01T00:00:00+01:00"
       },
       {
         "contractScope": "direct",
@@ -701,10 +1442,30 @@ data:
         "contractScope": "direct",
         "service": "PAQ14",
         "zone": "baleares_minor",
+        "maxWeightKg": 2,
+        "totalCharges": "12.71",
+        "currency": "EUR",
+        "transitDays": 1,
+        "validFrom": "2027-01-01T00:00:00+01:00"
+      },
+      {
+        "contractScope": "direct",
+        "service": "PAQ14",
+        "zone": "baleares_minor",
         "maxWeightKg": 3,
         "totalCharges": "14.35",
         "currency": "EUR",
         "transitDays": 1
+      },
+      {
+        "contractScope": "direct",
+        "service": "PAQ14",
+        "zone": "baleares_minor",
+        "maxWeightKg": 3,
+        "totalCharges": "15.00",
+        "currency": "EUR",
+        "transitDays": 1,
+        "validFrom": "2027-01-01T00:00:00+01:00"
       },
       {
         "contractScope": "direct",
@@ -719,10 +1480,30 @@ data:
         "contractScope": "direct",
         "service": "PAQ14",
         "zone": "baleares_minor",
+        "maxWeightKg": 4,
+        "totalCharges": "16.27",
+        "currency": "EUR",
+        "transitDays": 1,
+        "validFrom": "2027-01-01T00:00:00+01:00"
+      },
+      {
+        "contractScope": "direct",
+        "service": "PAQ14",
+        "zone": "baleares_minor",
         "maxWeightKg": 5,
         "totalCharges": "16.76",
         "currency": "EUR",
         "transitDays": 1
+      },
+      {
+        "contractScope": "direct",
+        "service": "PAQ14",
+        "zone": "baleares_minor",
+        "maxWeightKg": 5,
+        "totalCharges": "17.51",
+        "currency": "EUR",
+        "transitDays": 1,
+        "validFrom": "2027-01-01T00:00:00+01:00"
       },
       {
         "contractScope": "direct",
@@ -737,10 +1518,30 @@ data:
         "contractScope": "direct",
         "service": "PAQ14",
         "zone": "baleares_minor",
+        "maxWeightKg": 10,
+        "totalCharges": "23.78",
+        "currency": "EUR",
+        "transitDays": 1,
+        "validFrom": "2027-01-01T00:00:00+01:00"
+      },
+      {
+        "contractScope": "direct",
+        "service": "PAQ14",
+        "zone": "baleares_minor",
         "maxWeightKg": 15,
         "totalCharges": "29.70",
         "currency": "EUR",
         "transitDays": 1
+      },
+      {
+        "contractScope": "direct",
+        "service": "PAQ14",
+        "zone": "baleares_minor",
+        "maxWeightKg": 15,
+        "totalCharges": "31.04",
+        "currency": "EUR",
+        "transitDays": 1,
+        "validFrom": "2027-01-01T00:00:00+01:00"
       },
       {
         "contractScope": "direct",
@@ -756,11 +1557,33 @@ data:
       {
         "contractScope": "direct",
         "service": "PAQ14",
+        "zone": "baleares_minor",
+        "maxWeightKg": 9999,
+        "totalCharges": "31.04",
+        "baseWeightKg": 15,
+        "additionalKgCharge": "5.03",
+        "currency": "EUR",
+        "transitDays": 1,
+        "validFrom": "2027-01-01T00:00:00+01:00"
+      },
+      {
+        "contractScope": "direct",
+        "service": "PAQ14",
         "zone": "canarias_tnf_lpa",
         "maxWeightKg": 1,
         "totalCharges": "10.60",
         "currency": "EUR",
         "transitDays": 1
+      },
+      {
+        "contractScope": "direct",
+        "service": "PAQ14",
+        "zone": "canarias_tnf_lpa",
+        "maxWeightKg": 1,
+        "totalCharges": "11.08",
+        "currency": "EUR",
+        "transitDays": 1,
+        "validFrom": "2027-01-01T00:00:00+01:00"
       },
       {
         "contractScope": "direct",
@@ -775,10 +1598,30 @@ data:
         "contractScope": "direct",
         "service": "PAQ14",
         "zone": "canarias_tnf_lpa",
+        "maxWeightKg": 2,
+        "totalCharges": "16.11",
+        "currency": "EUR",
+        "transitDays": 1,
+        "validFrom": "2027-01-01T00:00:00+01:00"
+      },
+      {
+        "contractScope": "direct",
+        "service": "PAQ14",
+        "zone": "canarias_tnf_lpa",
         "maxWeightKg": 3,
         "totalCharges": "19.82",
         "currency": "EUR",
         "transitDays": 1
+      },
+      {
+        "contractScope": "direct",
+        "service": "PAQ14",
+        "zone": "canarias_tnf_lpa",
+        "maxWeightKg": 3,
+        "totalCharges": "20.71",
+        "currency": "EUR",
+        "transitDays": 1,
+        "validFrom": "2027-01-01T00:00:00+01:00"
       },
       {
         "contractScope": "direct",
@@ -793,10 +1636,30 @@ data:
         "contractScope": "direct",
         "service": "PAQ14",
         "zone": "canarias_tnf_lpa",
+        "maxWeightKg": 4,
+        "totalCharges": "25.29",
+        "currency": "EUR",
+        "transitDays": 1,
+        "validFrom": "2027-01-01T00:00:00+01:00"
+      },
+      {
+        "contractScope": "direct",
+        "service": "PAQ14",
+        "zone": "canarias_tnf_lpa",
         "maxWeightKg": 5,
         "totalCharges": "28.57",
         "currency": "EUR",
         "transitDays": 1
+      },
+      {
+        "contractScope": "direct",
+        "service": "PAQ14",
+        "zone": "canarias_tnf_lpa",
+        "maxWeightKg": 5,
+        "totalCharges": "29.86",
+        "currency": "EUR",
+        "transitDays": 1,
+        "validFrom": "2027-01-01T00:00:00+01:00"
       },
       {
         "contractScope": "direct",
@@ -811,10 +1674,30 @@ data:
         "contractScope": "direct",
         "service": "PAQ14",
         "zone": "canarias_tnf_lpa",
+        "maxWeightKg": 10,
+        "totalCharges": "53.14",
+        "currency": "EUR",
+        "transitDays": 1,
+        "validFrom": "2027-01-01T00:00:00+01:00"
+      },
+      {
+        "contractScope": "direct",
+        "service": "PAQ14",
+        "zone": "canarias_tnf_lpa",
         "maxWeightKg": 15,
         "totalCharges": "73.26",
         "currency": "EUR",
         "transitDays": 1
+      },
+      {
+        "contractScope": "direct",
+        "service": "PAQ14",
+        "zone": "canarias_tnf_lpa",
+        "maxWeightKg": 15,
+        "totalCharges": "76.56",
+        "currency": "EUR",
+        "transitDays": 1,
+        "validFrom": "2027-01-01T00:00:00+01:00"
       },
       {
         "contractScope": "direct",
@@ -830,11 +1713,33 @@ data:
       {
         "contractScope": "direct",
         "service": "PAQ14",
+        "zone": "canarias_tnf_lpa",
+        "maxWeightKg": 9999,
+        "totalCharges": "76.56",
+        "baseWeightKg": 15,
+        "additionalKgCharge": "3.54",
+        "currency": "EUR",
+        "transitDays": 1,
+        "validFrom": "2027-01-01T00:00:00+01:00"
+      },
+      {
+        "contractScope": "direct",
+        "service": "PAQ14",
         "zone": "mallorca",
         "maxWeightKg": 1,
         "totalCharges": "10.07",
         "currency": "EUR",
         "transitDays": 1
+      },
+      {
+        "contractScope": "direct",
+        "service": "PAQ14",
+        "zone": "mallorca",
+        "maxWeightKg": 1,
+        "totalCharges": "10.52",
+        "currency": "EUR",
+        "transitDays": 1,
+        "validFrom": "2027-01-01T00:00:00+01:00"
       },
       {
         "contractScope": "direct",
@@ -849,10 +1754,30 @@ data:
         "contractScope": "direct",
         "service": "PAQ14",
         "zone": "mallorca",
+        "maxWeightKg": 2,
+        "totalCharges": "11.90",
+        "currency": "EUR",
+        "transitDays": 1,
+        "validFrom": "2027-01-01T00:00:00+01:00"
+      },
+      {
+        "contractScope": "direct",
+        "service": "PAQ14",
+        "zone": "mallorca",
         "maxWeightKg": 3,
         "totalCharges": "13.35",
         "currency": "EUR",
         "transitDays": 1
+      },
+      {
+        "contractScope": "direct",
+        "service": "PAQ14",
+        "zone": "mallorca",
+        "maxWeightKg": 3,
+        "totalCharges": "13.95",
+        "currency": "EUR",
+        "transitDays": 1,
+        "validFrom": "2027-01-01T00:00:00+01:00"
       },
       {
         "contractScope": "direct",
@@ -867,10 +1792,30 @@ data:
         "contractScope": "direct",
         "service": "PAQ14",
         "zone": "mallorca",
+        "maxWeightKg": 4,
+        "totalCharges": "14.95",
+        "currency": "EUR",
+        "transitDays": 1,
+        "validFrom": "2027-01-01T00:00:00+01:00"
+      },
+      {
+        "contractScope": "direct",
+        "service": "PAQ14",
+        "zone": "mallorca",
         "maxWeightKg": 5,
         "totalCharges": "15.28",
         "currency": "EUR",
         "transitDays": 1
+      },
+      {
+        "contractScope": "direct",
+        "service": "PAQ14",
+        "zone": "mallorca",
+        "maxWeightKg": 5,
+        "totalCharges": "15.97",
+        "currency": "EUR",
+        "transitDays": 1,
+        "validFrom": "2027-01-01T00:00:00+01:00"
       },
       {
         "contractScope": "direct",
@@ -885,10 +1830,30 @@ data:
         "contractScope": "direct",
         "service": "PAQ14",
         "zone": "mallorca",
+        "maxWeightKg": 10,
+        "totalCharges": "20.99",
+        "currency": "EUR",
+        "transitDays": 1,
+        "validFrom": "2027-01-01T00:00:00+01:00"
+      },
+      {
+        "contractScope": "direct",
+        "service": "PAQ14",
+        "zone": "mallorca",
         "maxWeightKg": 15,
         "totalCharges": "24.90",
         "currency": "EUR",
         "transitDays": 1
+      },
+      {
+        "contractScope": "direct",
+        "service": "PAQ14",
+        "zone": "mallorca",
+        "maxWeightKg": 15,
+        "totalCharges": "26.02",
+        "currency": "EUR",
+        "transitDays": 1,
+        "validFrom": "2027-01-01T00:00:00+01:00"
       },
       {
         "contractScope": "direct",
@@ -903,12 +1868,34 @@ data:
       },
       {
         "contractScope": "direct",
+        "service": "PAQ14",
+        "zone": "mallorca",
+        "maxWeightKg": 9999,
+        "totalCharges": "26.02",
+        "baseWeightKg": 15,
+        "additionalKgCharge": "3.40",
+        "currency": "EUR",
+        "transitDays": 1,
+        "validFrom": "2027-01-01T00:00:00+01:00"
+      },
+      {
+        "contractScope": "direct",
         "service": "PaqPunto",
         "zone": "provincial",
         "maxWeightKg": 1,
         "totalCharges": "3.95",
         "currency": "EUR",
         "transitDays": 2
+      },
+      {
+        "contractScope": "direct",
+        "service": "PaqPunto",
+        "zone": "provincial",
+        "maxWeightKg": 1,
+        "totalCharges": "4.13",
+        "currency": "EUR",
+        "transitDays": 2,
+        "validFrom": "2027-01-01T00:00:00+01:00"
       },
       {
         "contractScope": "direct",
@@ -923,10 +1910,30 @@ data:
         "contractScope": "direct",
         "service": "PaqPunto",
         "zone": "provincial",
+        "maxWeightKg": 2,
+        "totalCharges": "4.13",
+        "currency": "EUR",
+        "transitDays": 2,
+        "validFrom": "2027-01-01T00:00:00+01:00"
+      },
+      {
+        "contractScope": "direct",
+        "service": "PaqPunto",
+        "zone": "provincial",
         "maxWeightKg": 3,
         "totalCharges": "4.33",
         "currency": "EUR",
         "transitDays": 2
+      },
+      {
+        "contractScope": "direct",
+        "service": "PaqPunto",
+        "zone": "provincial",
+        "maxWeightKg": 3,
+        "totalCharges": "4.52",
+        "currency": "EUR",
+        "transitDays": 2,
+        "validFrom": "2027-01-01T00:00:00+01:00"
       },
       {
         "contractScope": "direct",
@@ -941,10 +1948,30 @@ data:
         "contractScope": "direct",
         "service": "PaqPunto",
         "zone": "provincial",
+        "maxWeightKg": 4,
+        "totalCharges": "4.92",
+        "currency": "EUR",
+        "transitDays": 2,
+        "validFrom": "2027-01-01T00:00:00+01:00"
+      },
+      {
+        "contractScope": "direct",
+        "service": "PaqPunto",
+        "zone": "provincial",
         "maxWeightKg": 5,
         "totalCharges": "5.09",
         "currency": "EUR",
         "transitDays": 2
+      },
+      {
+        "contractScope": "direct",
+        "service": "PaqPunto",
+        "zone": "provincial",
+        "maxWeightKg": 5,
+        "totalCharges": "5.32",
+        "currency": "EUR",
+        "transitDays": 2,
+        "validFrom": "2027-01-01T00:00:00+01:00"
       },
       {
         "contractScope": "direct",
@@ -959,10 +1986,30 @@ data:
         "contractScope": "direct",
         "service": "PaqPunto",
         "zone": "provincial",
+        "maxWeightKg": 10,
+        "totalCharges": "7.30",
+        "currency": "EUR",
+        "transitDays": 2,
+        "validFrom": "2027-01-01T00:00:00+01:00"
+      },
+      {
+        "contractScope": "direct",
+        "service": "PaqPunto",
+        "zone": "provincial",
         "maxWeightKg": 15,
         "totalCharges": "8.90",
         "currency": "EUR",
         "transitDays": 2
+      },
+      {
+        "contractScope": "direct",
+        "service": "PaqPunto",
+        "zone": "provincial",
+        "maxWeightKg": 15,
+        "totalCharges": "9.30",
+        "currency": "EUR",
+        "transitDays": 2,
+        "validFrom": "2027-01-01T00:00:00+01:00"
       },
       {
         "contractScope": "direct",
@@ -978,11 +2025,33 @@ data:
       {
         "contractScope": "direct",
         "service": "PaqPunto",
+        "zone": "provincial",
+        "maxWeightKg": 9999,
+        "totalCharges": "9.30",
+        "baseWeightKg": 15,
+        "additionalKgCharge": "0.40",
+        "currency": "EUR",
+        "transitDays": 2,
+        "validFrom": "2027-01-01T00:00:00+01:00"
+      },
+      {
+        "contractScope": "direct",
+        "service": "PaqPunto",
         "zone": "regional",
         "maxWeightKg": 1,
         "totalCharges": "3.95",
         "currency": "EUR",
         "transitDays": 2
+      },
+      {
+        "contractScope": "direct",
+        "service": "PaqPunto",
+        "zone": "regional",
+        "maxWeightKg": 1,
+        "totalCharges": "4.13",
+        "currency": "EUR",
+        "transitDays": 2,
+        "validFrom": "2027-01-01T00:00:00+01:00"
       },
       {
         "contractScope": "direct",
@@ -997,10 +2066,30 @@ data:
         "contractScope": "direct",
         "service": "PaqPunto",
         "zone": "regional",
+        "maxWeightKg": 2,
+        "totalCharges": "4.13",
+        "currency": "EUR",
+        "transitDays": 2,
+        "validFrom": "2027-01-01T00:00:00+01:00"
+      },
+      {
+        "contractScope": "direct",
+        "service": "PaqPunto",
+        "zone": "regional",
         "maxWeightKg": 3,
         "totalCharges": "4.33",
         "currency": "EUR",
         "transitDays": 2
+      },
+      {
+        "contractScope": "direct",
+        "service": "PaqPunto",
+        "zone": "regional",
+        "maxWeightKg": 3,
+        "totalCharges": "4.52",
+        "currency": "EUR",
+        "transitDays": 2,
+        "validFrom": "2027-01-01T00:00:00+01:00"
       },
       {
         "contractScope": "direct",
@@ -1015,10 +2104,30 @@ data:
         "contractScope": "direct",
         "service": "PaqPunto",
         "zone": "regional",
+        "maxWeightKg": 4,
+        "totalCharges": "4.92",
+        "currency": "EUR",
+        "transitDays": 2,
+        "validFrom": "2027-01-01T00:00:00+01:00"
+      },
+      {
+        "contractScope": "direct",
+        "service": "PaqPunto",
+        "zone": "regional",
         "maxWeightKg": 5,
         "totalCharges": "5.09",
         "currency": "EUR",
         "transitDays": 2
+      },
+      {
+        "contractScope": "direct",
+        "service": "PaqPunto",
+        "zone": "regional",
+        "maxWeightKg": 5,
+        "totalCharges": "5.32",
+        "currency": "EUR",
+        "transitDays": 2,
+        "validFrom": "2027-01-01T00:00:00+01:00"
       },
       {
         "contractScope": "direct",
@@ -1033,10 +2142,30 @@ data:
         "contractScope": "direct",
         "service": "PaqPunto",
         "zone": "regional",
+        "maxWeightKg": 10,
+        "totalCharges": "7.30",
+        "currency": "EUR",
+        "transitDays": 2,
+        "validFrom": "2027-01-01T00:00:00+01:00"
+      },
+      {
+        "contractScope": "direct",
+        "service": "PaqPunto",
+        "zone": "regional",
         "maxWeightKg": 15,
         "totalCharges": "8.90",
         "currency": "EUR",
         "transitDays": 2
+      },
+      {
+        "contractScope": "direct",
+        "service": "PaqPunto",
+        "zone": "regional",
+        "maxWeightKg": 15,
+        "totalCharges": "9.30",
+        "currency": "EUR",
+        "transitDays": 2,
+        "validFrom": "2027-01-01T00:00:00+01:00"
       },
       {
         "contractScope": "direct",
@@ -1052,11 +2181,33 @@ data:
       {
         "contractScope": "direct",
         "service": "PaqPunto",
+        "zone": "regional",
+        "maxWeightKg": 9999,
+        "totalCharges": "9.30",
+        "baseWeightKg": 15,
+        "additionalKgCharge": "0.40",
+        "currency": "EUR",
+        "transitDays": 2,
+        "validFrom": "2027-01-01T00:00:00+01:00"
+      },
+      {
+        "contractScope": "direct",
+        "service": "PaqPunto",
         "zone": "peninsula",
         "maxWeightKg": 1,
         "totalCharges": "3.95",
         "currency": "EUR",
         "transitDays": 2
+      },
+      {
+        "contractScope": "direct",
+        "service": "PaqPunto",
+        "zone": "peninsula",
+        "maxWeightKg": 1,
+        "totalCharges": "4.13",
+        "currency": "EUR",
+        "transitDays": 2,
+        "validFrom": "2027-01-01T00:00:00+01:00"
       },
       {
         "contractScope": "direct",
@@ -1071,10 +2222,30 @@ data:
         "contractScope": "direct",
         "service": "PaqPunto",
         "zone": "peninsula",
+        "maxWeightKg": 2,
+        "totalCharges": "4.13",
+        "currency": "EUR",
+        "transitDays": 2,
+        "validFrom": "2027-01-01T00:00:00+01:00"
+      },
+      {
+        "contractScope": "direct",
+        "service": "PaqPunto",
+        "zone": "peninsula",
         "maxWeightKg": 3,
         "totalCharges": "4.41",
         "currency": "EUR",
         "transitDays": 2
+      },
+      {
+        "contractScope": "direct",
+        "service": "PaqPunto",
+        "zone": "peninsula",
+        "maxWeightKg": 3,
+        "totalCharges": "4.61",
+        "currency": "EUR",
+        "transitDays": 2,
+        "validFrom": "2027-01-01T00:00:00+01:00"
       },
       {
         "contractScope": "direct",
@@ -1089,10 +2260,30 @@ data:
         "contractScope": "direct",
         "service": "PaqPunto",
         "zone": "peninsula",
+        "maxWeightKg": 4,
+        "totalCharges": "5.09",
+        "currency": "EUR",
+        "transitDays": 2,
+        "validFrom": "2027-01-01T00:00:00+01:00"
+      },
+      {
+        "contractScope": "direct",
+        "service": "PaqPunto",
+        "zone": "peninsula",
         "maxWeightKg": 5,
         "totalCharges": "5.33",
         "currency": "EUR",
         "transitDays": 2
+      },
+      {
+        "contractScope": "direct",
+        "service": "PaqPunto",
+        "zone": "peninsula",
+        "maxWeightKg": 5,
+        "totalCharges": "5.57",
+        "currency": "EUR",
+        "transitDays": 2,
+        "validFrom": "2027-01-01T00:00:00+01:00"
       },
       {
         "contractScope": "direct",
@@ -1107,10 +2298,30 @@ data:
         "contractScope": "direct",
         "service": "PaqPunto",
         "zone": "peninsula",
+        "maxWeightKg": 10,
+        "totalCharges": "7.98",
+        "currency": "EUR",
+        "transitDays": 2,
+        "validFrom": "2027-01-01T00:00:00+01:00"
+      },
+      {
+        "contractScope": "direct",
+        "service": "PaqPunto",
+        "zone": "peninsula",
         "maxWeightKg": 15,
         "totalCharges": "9.95",
         "currency": "EUR",
         "transitDays": 2
+      },
+      {
+        "contractScope": "direct",
+        "service": "PaqPunto",
+        "zone": "peninsula",
+        "maxWeightKg": 15,
+        "totalCharges": "10.40",
+        "currency": "EUR",
+        "transitDays": 2,
+        "validFrom": "2027-01-01T00:00:00+01:00"
       },
       {
         "contractScope": "direct",
@@ -1126,11 +2337,33 @@ data:
       {
         "contractScope": "direct",
         "service": "PaqPunto",
+        "zone": "peninsula",
+        "maxWeightKg": 9999,
+        "totalCharges": "10.40",
+        "baseWeightKg": 15,
+        "additionalKgCharge": "0.49",
+        "currency": "EUR",
+        "transitDays": 2,
+        "validFrom": "2027-01-01T00:00:00+01:00"
+      },
+      {
+        "contractScope": "direct",
+        "service": "PaqPunto",
         "zone": "peninsula_plus",
         "maxWeightKg": 1,
         "totalCharges": "3.95",
         "currency": "EUR",
         "transitDays": 2
+      },
+      {
+        "contractScope": "direct",
+        "service": "PaqPunto",
+        "zone": "peninsula_plus",
+        "maxWeightKg": 1,
+        "totalCharges": "4.13",
+        "currency": "EUR",
+        "transitDays": 2,
+        "validFrom": "2027-01-01T00:00:00+01:00"
       },
       {
         "contractScope": "direct",
@@ -1145,10 +2378,30 @@ data:
         "contractScope": "direct",
         "service": "PaqPunto",
         "zone": "peninsula_plus",
+        "maxWeightKg": 2,
+        "totalCharges": "4.13",
+        "currency": "EUR",
+        "transitDays": 2,
+        "validFrom": "2027-01-01T00:00:00+01:00"
+      },
+      {
+        "contractScope": "direct",
+        "service": "PaqPunto",
+        "zone": "peninsula_plus",
         "maxWeightKg": 3,
         "totalCharges": "4.41",
         "currency": "EUR",
         "transitDays": 2
+      },
+      {
+        "contractScope": "direct",
+        "service": "PaqPunto",
+        "zone": "peninsula_plus",
+        "maxWeightKg": 3,
+        "totalCharges": "4.61",
+        "currency": "EUR",
+        "transitDays": 2,
+        "validFrom": "2027-01-01T00:00:00+01:00"
       },
       {
         "contractScope": "direct",
@@ -1163,10 +2416,30 @@ data:
         "contractScope": "direct",
         "service": "PaqPunto",
         "zone": "peninsula_plus",
+        "maxWeightKg": 4,
+        "totalCharges": "5.09",
+        "currency": "EUR",
+        "transitDays": 2,
+        "validFrom": "2027-01-01T00:00:00+01:00"
+      },
+      {
+        "contractScope": "direct",
+        "service": "PaqPunto",
+        "zone": "peninsula_plus",
         "maxWeightKg": 5,
         "totalCharges": "5.33",
         "currency": "EUR",
         "transitDays": 2
+      },
+      {
+        "contractScope": "direct",
+        "service": "PaqPunto",
+        "zone": "peninsula_plus",
+        "maxWeightKg": 5,
+        "totalCharges": "5.57",
+        "currency": "EUR",
+        "transitDays": 2,
+        "validFrom": "2027-01-01T00:00:00+01:00"
       },
       {
         "contractScope": "direct",
@@ -1181,10 +2454,30 @@ data:
         "contractScope": "direct",
         "service": "PaqPunto",
         "zone": "peninsula_plus",
+        "maxWeightKg": 10,
+        "totalCharges": "7.98",
+        "currency": "EUR",
+        "transitDays": 2,
+        "validFrom": "2027-01-01T00:00:00+01:00"
+      },
+      {
+        "contractScope": "direct",
+        "service": "PaqPunto",
+        "zone": "peninsula_plus",
         "maxWeightKg": 15,
         "totalCharges": "9.95",
         "currency": "EUR",
         "transitDays": 2
+      },
+      {
+        "contractScope": "direct",
+        "service": "PaqPunto",
+        "zone": "peninsula_plus",
+        "maxWeightKg": 15,
+        "totalCharges": "10.40",
+        "currency": "EUR",
+        "transitDays": 2,
+        "validFrom": "2027-01-01T00:00:00+01:00"
       },
       {
         "contractScope": "direct",
@@ -1196,6 +2489,18 @@ data:
         "additionalKgCharge": "0.47",
         "currency": "EUR",
         "transitDays": 2
+      },
+      {
+        "contractScope": "direct",
+        "service": "PaqPunto",
+        "zone": "peninsula_plus",
+        "maxWeightKg": 9999,
+        "totalCharges": "10.40",
+        "baseWeightKg": 15,
+        "additionalKgCharge": "0.49",
+        "currency": "EUR",
+        "transitDays": 2,
+        "validFrom": "2027-01-01T00:00:00+01:00"
       },
       {
         "contractScope": "direct",
@@ -1210,10 +2515,30 @@ data:
         "contractScope": "direct",
         "service": "PaqPunto",
         "zone": "baleares_minor",
+        "maxWeightKg": 1,
+        "totalCharges": "7.45",
+        "currency": "EUR",
+        "transitDays": 2,
+        "validFrom": "2027-01-01T00:00:00+01:00"
+      },
+      {
+        "contractScope": "direct",
+        "service": "PaqPunto",
+        "zone": "baleares_minor",
         "maxWeightKg": 2,
         "totalCharges": "8.18",
         "currency": "EUR",
         "transitDays": 2
+      },
+      {
+        "contractScope": "direct",
+        "service": "PaqPunto",
+        "zone": "baleares_minor",
+        "maxWeightKg": 2,
+        "totalCharges": "8.55",
+        "currency": "EUR",
+        "transitDays": 2,
+        "validFrom": "2027-01-01T00:00:00+01:00"
       },
       {
         "contractScope": "direct",
@@ -1228,10 +2553,30 @@ data:
         "contractScope": "direct",
         "service": "PaqPunto",
         "zone": "baleares_minor",
+        "maxWeightKg": 3,
+        "totalCharges": "10.07",
+        "currency": "EUR",
+        "transitDays": 2,
+        "validFrom": "2027-01-01T00:00:00+01:00"
+      },
+      {
+        "contractScope": "direct",
+        "service": "PaqPunto",
+        "zone": "baleares_minor",
         "maxWeightKg": 4,
         "totalCharges": "10.45",
         "currency": "EUR",
         "transitDays": 2
+      },
+      {
+        "contractScope": "direct",
+        "service": "PaqPunto",
+        "zone": "baleares_minor",
+        "maxWeightKg": 4,
+        "totalCharges": "10.92",
+        "currency": "EUR",
+        "transitDays": 2,
+        "validFrom": "2027-01-01T00:00:00+01:00"
       },
       {
         "contractScope": "direct",
@@ -1246,6 +2591,16 @@ data:
         "contractScope": "direct",
         "service": "PaqPunto",
         "zone": "baleares_minor",
+        "maxWeightKg": 5,
+        "totalCharges": "11.76",
+        "currency": "EUR",
+        "transitDays": 2,
+        "validFrom": "2027-01-01T00:00:00+01:00"
+      },
+      {
+        "contractScope": "direct",
+        "service": "PaqPunto",
+        "zone": "baleares_minor",
         "maxWeightKg": 10,
         "totalCharges": "15.29",
         "currency": "EUR",
@@ -1255,10 +2610,30 @@ data:
         "contractScope": "direct",
         "service": "PaqPunto",
         "zone": "baleares_minor",
+        "maxWeightKg": 10,
+        "totalCharges": "15.98",
+        "currency": "EUR",
+        "transitDays": 2,
+        "validFrom": "2027-01-01T00:00:00+01:00"
+      },
+      {
+        "contractScope": "direct",
+        "service": "PaqPunto",
+        "zone": "baleares_minor",
         "maxWeightKg": 15,
         "totalCharges": "19.94",
         "currency": "EUR",
         "transitDays": 2
+      },
+      {
+        "contractScope": "direct",
+        "service": "PaqPunto",
+        "zone": "baleares_minor",
+        "maxWeightKg": 15,
+        "totalCharges": "20.84",
+        "currency": "EUR",
+        "transitDays": 2,
+        "validFrom": "2027-01-01T00:00:00+01:00"
       },
       {
         "contractScope": "direct",
@@ -1274,11 +2649,33 @@ data:
       {
         "contractScope": "direct",
         "service": "PaqPunto",
+        "zone": "baleares_minor",
+        "maxWeightKg": 9999,
+        "totalCharges": "20.84",
+        "baseWeightKg": 15,
+        "additionalKgCharge": "0.80",
+        "currency": "EUR",
+        "transitDays": 2,
+        "validFrom": "2027-01-01T00:00:00+01:00"
+      },
+      {
+        "contractScope": "direct",
+        "service": "PaqPunto",
         "zone": "baleares",
         "maxWeightKg": 1,
         "totalCharges": "6.10",
         "currency": "EUR",
         "transitDays": 2
+      },
+      {
+        "contractScope": "direct",
+        "service": "PaqPunto",
+        "zone": "baleares",
+        "maxWeightKg": 1,
+        "totalCharges": "6.37",
+        "currency": "EUR",
+        "transitDays": 2,
+        "validFrom": "2027-01-01T00:00:00+01:00"
       },
       {
         "contractScope": "direct",
@@ -1293,10 +2690,30 @@ data:
         "contractScope": "direct",
         "service": "PaqPunto",
         "zone": "baleares",
+        "maxWeightKg": 2,
+        "totalCharges": "6.37",
+        "currency": "EUR",
+        "transitDays": 2,
+        "validFrom": "2027-01-01T00:00:00+01:00"
+      },
+      {
+        "contractScope": "direct",
+        "service": "PaqPunto",
+        "zone": "baleares",
         "maxWeightKg": 3,
         "totalCharges": "7.08",
         "currency": "EUR",
         "transitDays": 2
+      },
+      {
+        "contractScope": "direct",
+        "service": "PaqPunto",
+        "zone": "baleares",
+        "maxWeightKg": 3,
+        "totalCharges": "7.40",
+        "currency": "EUR",
+        "transitDays": 2,
+        "validFrom": "2027-01-01T00:00:00+01:00"
       },
       {
         "contractScope": "direct",
@@ -1311,10 +2728,30 @@ data:
         "contractScope": "direct",
         "service": "PaqPunto",
         "zone": "baleares",
+        "maxWeightKg": 4,
+        "totalCharges": "8.41",
+        "currency": "EUR",
+        "transitDays": 2,
+        "validFrom": "2027-01-01T00:00:00+01:00"
+      },
+      {
+        "contractScope": "direct",
+        "service": "PaqPunto",
+        "zone": "baleares",
         "maxWeightKg": 5,
         "totalCharges": "9.03",
         "currency": "EUR",
         "transitDays": 2
+      },
+      {
+        "contractScope": "direct",
+        "service": "PaqPunto",
+        "zone": "baleares",
+        "maxWeightKg": 5,
+        "totalCharges": "9.44",
+        "currency": "EUR",
+        "transitDays": 2,
+        "validFrom": "2027-01-01T00:00:00+01:00"
       },
       {
         "contractScope": "direct",
@@ -1329,10 +2766,30 @@ data:
         "contractScope": "direct",
         "service": "PaqPunto",
         "zone": "baleares",
+        "maxWeightKg": 10,
+        "totalCharges": "14.50",
+        "currency": "EUR",
+        "transitDays": 2,
+        "validFrom": "2027-01-01T00:00:00+01:00"
+      },
+      {
+        "contractScope": "direct",
+        "service": "PaqPunto",
+        "zone": "baleares",
         "maxWeightKg": 15,
         "totalCharges": "18.74",
         "currency": "EUR",
         "transitDays": 2
+      },
+      {
+        "contractScope": "direct",
+        "service": "PaqPunto",
+        "zone": "baleares",
+        "maxWeightKg": 15,
+        "totalCharges": "19.58",
+        "currency": "EUR",
+        "transitDays": 2,
+        "validFrom": "2027-01-01T00:00:00+01:00"
       },
       {
         "contractScope": "direct",
@@ -1348,11 +2805,33 @@ data:
       {
         "contractScope": "direct",
         "service": "PaqPunto",
+        "zone": "baleares",
+        "maxWeightKg": 9999,
+        "totalCharges": "19.58",
+        "baseWeightKg": 15,
+        "additionalKgCharge": "1.01",
+        "currency": "EUR",
+        "transitDays": 2,
+        "validFrom": "2027-01-01T00:00:00+01:00"
+      },
+      {
+        "contractScope": "direct",
+        "service": "PaqPunto",
         "zone": "canarias_tnf_lpa",
         "maxWeightKg": 1,
         "totalCharges": "9.77",
         "currency": "EUR",
         "transitDays": 2
+      },
+      {
+        "contractScope": "direct",
+        "service": "PaqPunto",
+        "zone": "canarias_tnf_lpa",
+        "maxWeightKg": 1,
+        "totalCharges": "10.21",
+        "currency": "EUR",
+        "transitDays": 2,
+        "validFrom": "2027-01-01T00:00:00+01:00"
       },
       {
         "contractScope": "direct",
@@ -1367,10 +2846,30 @@ data:
         "contractScope": "direct",
         "service": "PaqPunto",
         "zone": "canarias_tnf_lpa",
+        "maxWeightKg": 2,
+        "totalCharges": "14.86",
+        "currency": "EUR",
+        "transitDays": 2,
+        "validFrom": "2027-01-01T00:00:00+01:00"
+      },
+      {
+        "contractScope": "direct",
+        "service": "PaqPunto",
+        "zone": "canarias_tnf_lpa",
         "maxWeightKg": 3,
         "totalCharges": "18.25",
         "currency": "EUR",
         "transitDays": 2
+      },
+      {
+        "contractScope": "direct",
+        "service": "PaqPunto",
+        "zone": "canarias_tnf_lpa",
+        "maxWeightKg": 3,
+        "totalCharges": "19.07",
+        "currency": "EUR",
+        "transitDays": 2,
+        "validFrom": "2027-01-01T00:00:00+01:00"
       },
       {
         "contractScope": "direct",
@@ -1385,10 +2884,30 @@ data:
         "contractScope": "direct",
         "service": "PaqPunto",
         "zone": "canarias_tnf_lpa",
+        "maxWeightKg": 4,
+        "totalCharges": "23.30",
+        "currency": "EUR",
+        "transitDays": 2,
+        "validFrom": "2027-01-01T00:00:00+01:00"
+      },
+      {
+        "contractScope": "direct",
+        "service": "PaqPunto",
+        "zone": "canarias_tnf_lpa",
         "maxWeightKg": 5,
         "totalCharges": "26.34",
         "currency": "EUR",
         "transitDays": 2
+      },
+      {
+        "contractScope": "direct",
+        "service": "PaqPunto",
+        "zone": "canarias_tnf_lpa",
+        "maxWeightKg": 5,
+        "totalCharges": "27.53",
+        "currency": "EUR",
+        "transitDays": 2,
+        "validFrom": "2027-01-01T00:00:00+01:00"
       },
       {
         "contractScope": "direct",
@@ -1403,10 +2922,30 @@ data:
         "contractScope": "direct",
         "service": "PaqPunto",
         "zone": "canarias_tnf_lpa",
+        "maxWeightKg": 10,
+        "totalCharges": "48.96",
+        "currency": "EUR",
+        "transitDays": 2,
+        "validFrom": "2027-01-01T00:00:00+01:00"
+      },
+      {
+        "contractScope": "direct",
+        "service": "PaqPunto",
+        "zone": "canarias_tnf_lpa",
         "maxWeightKg": 15,
         "totalCharges": "67.51",
         "currency": "EUR",
         "transitDays": 2
+      },
+      {
+        "contractScope": "direct",
+        "service": "PaqPunto",
+        "zone": "canarias_tnf_lpa",
+        "maxWeightKg": 15,
+        "totalCharges": "70.55",
+        "currency": "EUR",
+        "transitDays": 2,
+        "validFrom": "2027-01-01T00:00:00+01:00"
       },
       {
         "contractScope": "direct",
@@ -1422,11 +2961,33 @@ data:
       {
         "contractScope": "direct",
         "service": "PaqPunto",
+        "zone": "canarias_tnf_lpa",
+        "maxWeightKg": 9999,
+        "totalCharges": "70.55",
+        "baseWeightKg": 15,
+        "additionalKgCharge": "4.08",
+        "currency": "EUR",
+        "transitDays": 2,
+        "validFrom": "2027-01-01T00:00:00+01:00"
+      },
+      {
+        "contractScope": "direct",
+        "service": "PaqPunto",
         "zone": "canarias_minor",
         "maxWeightKg": 1,
         "totalCharges": "10.74",
         "currency": "EUR",
         "transitDays": 2
+      },
+      {
+        "contractScope": "direct",
+        "service": "PaqPunto",
+        "zone": "canarias_minor",
+        "maxWeightKg": 1,
+        "totalCharges": "11.22",
+        "currency": "EUR",
+        "transitDays": 2,
+        "validFrom": "2027-01-01T00:00:00+01:00"
       },
       {
         "contractScope": "direct",
@@ -1441,10 +3002,30 @@ data:
         "contractScope": "direct",
         "service": "PaqPunto",
         "zone": "canarias_minor",
+        "maxWeightKg": 2,
+        "totalCharges": "16.35",
+        "currency": "EUR",
+        "transitDays": 2,
+        "validFrom": "2027-01-01T00:00:00+01:00"
+      },
+      {
+        "contractScope": "direct",
+        "service": "PaqPunto",
+        "zone": "canarias_minor",
         "maxWeightKg": 3,
         "totalCharges": "20.08",
         "currency": "EUR",
         "transitDays": 2
+      },
+      {
+        "contractScope": "direct",
+        "service": "PaqPunto",
+        "zone": "canarias_minor",
+        "maxWeightKg": 3,
+        "totalCharges": "20.98",
+        "currency": "EUR",
+        "transitDays": 2,
+        "validFrom": "2027-01-01T00:00:00+01:00"
       },
       {
         "contractScope": "direct",
@@ -1459,10 +3040,30 @@ data:
         "contractScope": "direct",
         "service": "PaqPunto",
         "zone": "canarias_minor",
+        "maxWeightKg": 4,
+        "totalCharges": "25.65",
+        "currency": "EUR",
+        "transitDays": 2,
+        "validFrom": "2027-01-01T00:00:00+01:00"
+      },
+      {
+        "contractScope": "direct",
+        "service": "PaqPunto",
+        "zone": "canarias_minor",
         "maxWeightKg": 5,
         "totalCharges": "28.98",
         "currency": "EUR",
         "transitDays": 2
+      },
+      {
+        "contractScope": "direct",
+        "service": "PaqPunto",
+        "zone": "canarias_minor",
+        "maxWeightKg": 5,
+        "totalCharges": "30.28",
+        "currency": "EUR",
+        "transitDays": 2,
+        "validFrom": "2027-01-01T00:00:00+01:00"
       },
       {
         "contractScope": "direct",
@@ -1477,10 +3078,30 @@ data:
         "contractScope": "direct",
         "service": "PaqPunto",
         "zone": "canarias_minor",
+        "maxWeightKg": 10,
+        "totalCharges": "53.86",
+        "currency": "EUR",
+        "transitDays": 2,
+        "validFrom": "2027-01-01T00:00:00+01:00"
+      },
+      {
+        "contractScope": "direct",
+        "service": "PaqPunto",
+        "zone": "canarias_minor",
         "maxWeightKg": 15,
         "totalCharges": "74.27",
         "currency": "EUR",
         "transitDays": 2
+      },
+      {
+        "contractScope": "direct",
+        "service": "PaqPunto",
+        "zone": "canarias_minor",
+        "maxWeightKg": 15,
+        "totalCharges": "77.61",
+        "currency": "EUR",
+        "transitDays": 2,
+        "validFrom": "2027-01-01T00:00:00+01:00"
       },
       {
         "contractScope": "direct",
@@ -1496,11 +3117,33 @@ data:
       {
         "contractScope": "direct",
         "service": "PaqPunto",
+        "zone": "canarias_minor",
+        "maxWeightKg": 9999,
+        "totalCharges": "77.61",
+        "baseWeightKg": 15,
+        "additionalKgCharge": "4.48",
+        "currency": "EUR",
+        "transitDays": 2,
+        "validFrom": "2027-01-01T00:00:00+01:00"
+      },
+      {
+        "contractScope": "direct",
+        "service": "PaqPunto",
         "zone": "canarias",
         "maxWeightKg": 1,
         "totalCharges": "6.10",
         "currency": "EUR",
         "transitDays": 2
+      },
+      {
+        "contractScope": "direct",
+        "service": "PaqPunto",
+        "zone": "canarias",
+        "maxWeightKg": 1,
+        "totalCharges": "6.37",
+        "currency": "EUR",
+        "transitDays": 2,
+        "validFrom": "2027-01-01T00:00:00+01:00"
       },
       {
         "contractScope": "direct",
@@ -1515,10 +3158,30 @@ data:
         "contractScope": "direct",
         "service": "PaqPunto",
         "zone": "canarias",
+        "maxWeightKg": 2,
+        "totalCharges": "6.37",
+        "currency": "EUR",
+        "transitDays": 2,
+        "validFrom": "2027-01-01T00:00:00+01:00"
+      },
+      {
+        "contractScope": "direct",
+        "service": "PaqPunto",
+        "zone": "canarias",
         "maxWeightKg": 3,
         "totalCharges": "7.28",
         "currency": "EUR",
         "transitDays": 2
+      },
+      {
+        "contractScope": "direct",
+        "service": "PaqPunto",
+        "zone": "canarias",
+        "maxWeightKg": 3,
+        "totalCharges": "7.61",
+        "currency": "EUR",
+        "transitDays": 2,
+        "validFrom": "2027-01-01T00:00:00+01:00"
       },
       {
         "contractScope": "direct",
@@ -1533,10 +3196,30 @@ data:
         "contractScope": "direct",
         "service": "PaqPunto",
         "zone": "canarias",
+        "maxWeightKg": 4,
+        "totalCharges": "8.83",
+        "currency": "EUR",
+        "transitDays": 2,
+        "validFrom": "2027-01-01T00:00:00+01:00"
+      },
+      {
+        "contractScope": "direct",
+        "service": "PaqPunto",
+        "zone": "canarias",
         "maxWeightKg": 5,
         "totalCharges": "9.62",
         "currency": "EUR",
         "transitDays": 2
+      },
+      {
+        "contractScope": "direct",
+        "service": "PaqPunto",
+        "zone": "canarias",
+        "maxWeightKg": 5,
+        "totalCharges": "10.05",
+        "currency": "EUR",
+        "transitDays": 2,
+        "validFrom": "2027-01-01T00:00:00+01:00"
       },
       {
         "contractScope": "direct",
@@ -1551,10 +3234,30 @@ data:
         "contractScope": "direct",
         "service": "PaqPunto",
         "zone": "canarias",
+        "maxWeightKg": 10,
+        "totalCharges": "16.19",
+        "currency": "EUR",
+        "transitDays": 2,
+        "validFrom": "2027-01-01T00:00:00+01:00"
+      },
+      {
+        "contractScope": "direct",
+        "service": "PaqPunto",
+        "zone": "canarias",
         "maxWeightKg": 15,
         "totalCharges": "21.35",
         "currency": "EUR",
         "transitDays": 2
+      },
+      {
+        "contractScope": "direct",
+        "service": "PaqPunto",
+        "zone": "canarias",
+        "maxWeightKg": 15,
+        "totalCharges": "22.31",
+        "currency": "EUR",
+        "transitDays": 2,
+        "validFrom": "2027-01-01T00:00:00+01:00"
       },
       {
         "contractScope": "direct",
@@ -1570,11 +3273,33 @@ data:
       {
         "contractScope": "direct",
         "service": "PaqPunto",
+        "zone": "canarias",
+        "maxWeightKg": 9999,
+        "totalCharges": "22.31",
+        "baseWeightKg": 15,
+        "additionalKgCharge": "1.22",
+        "currency": "EUR",
+        "transitDays": 2,
+        "validFrom": "2027-01-01T00:00:00+01:00"
+      },
+      {
+        "contractScope": "direct",
+        "service": "PaqPunto",
         "zone": "portugal",
         "maxWeightKg": 1,
         "totalCharges": "9.53",
         "currency": "EUR",
         "transitDays": 2
+      },
+      {
+        "contractScope": "direct",
+        "service": "PaqPunto",
+        "zone": "portugal",
+        "maxWeightKg": 1,
+        "totalCharges": "9.96",
+        "currency": "EUR",
+        "transitDays": 2,
+        "validFrom": "2027-01-01T00:00:00+01:00"
       },
       {
         "contractScope": "direct",
@@ -1589,10 +3314,30 @@ data:
         "contractScope": "direct",
         "service": "PaqPunto",
         "zone": "portugal",
+        "maxWeightKg": 2,
+        "totalCharges": "9.96",
+        "currency": "EUR",
+        "transitDays": 2,
+        "validFrom": "2027-01-01T00:00:00+01:00"
+      },
+      {
+        "contractScope": "direct",
+        "service": "PaqPunto",
+        "zone": "portugal",
         "maxWeightKg": 3,
         "totalCharges": "11.35",
         "currency": "EUR",
         "transitDays": 2
+      },
+      {
+        "contractScope": "direct",
+        "service": "PaqPunto",
+        "zone": "portugal",
+        "maxWeightKg": 3,
+        "totalCharges": "11.86",
+        "currency": "EUR",
+        "transitDays": 2,
+        "validFrom": "2027-01-01T00:00:00+01:00"
       },
       {
         "contractScope": "direct",
@@ -1607,10 +3352,30 @@ data:
         "contractScope": "direct",
         "service": "PaqPunto",
         "zone": "portugal",
+        "maxWeightKg": 4,
+        "totalCharges": "13.77",
+        "currency": "EUR",
+        "transitDays": 2,
+        "validFrom": "2027-01-01T00:00:00+01:00"
+      },
+      {
+        "contractScope": "direct",
+        "service": "PaqPunto",
+        "zone": "portugal",
         "maxWeightKg": 5,
         "totalCharges": "15.00",
         "currency": "EUR",
         "transitDays": 2
+      },
+      {
+        "contractScope": "direct",
+        "service": "PaqPunto",
+        "zone": "portugal",
+        "maxWeightKg": 5,
+        "totalCharges": "15.68",
+        "currency": "EUR",
+        "transitDays": 2,
+        "validFrom": "2027-01-01T00:00:00+01:00"
       },
       {
         "contractScope": "direct",
@@ -1625,10 +3390,30 @@ data:
         "contractScope": "direct",
         "service": "PaqPunto",
         "zone": "portugal",
+        "maxWeightKg": 10,
+        "totalCharges": "25.21",
+        "currency": "EUR",
+        "transitDays": 2,
+        "validFrom": "2027-01-01T00:00:00+01:00"
+      },
+      {
+        "contractScope": "direct",
+        "service": "PaqPunto",
+        "zone": "portugal",
         "maxWeightKg": 15,
         "totalCharges": "33.24",
         "currency": "EUR",
         "transitDays": 2
+      },
+      {
+        "contractScope": "direct",
+        "service": "PaqPunto",
+        "zone": "portugal",
+        "maxWeightKg": 15,
+        "totalCharges": "34.74",
+        "currency": "EUR",
+        "transitDays": 2,
+        "validFrom": "2027-01-01T00:00:00+01:00"
       },
       {
         "contractScope": "direct",
@@ -1644,11 +3429,33 @@ data:
       {
         "contractScope": "direct",
         "service": "PaqPunto",
+        "zone": "portugal",
+        "maxWeightKg": 9999,
+        "totalCharges": "34.74",
+        "baseWeightKg": 15,
+        "additionalKgCharge": "1.90",
+        "currency": "EUR",
+        "transitDays": 2,
+        "validFrom": "2027-01-01T00:00:00+01:00"
+      },
+      {
+        "contractScope": "direct",
+        "service": "PaqPunto",
         "zone": "azores",
         "maxWeightKg": 1,
         "totalCharges": "41.49",
         "currency": "EUR",
         "transitDays": 2
+      },
+      {
+        "contractScope": "direct",
+        "service": "PaqPunto",
+        "zone": "azores",
+        "maxWeightKg": 1,
+        "totalCharges": "43.36",
+        "currency": "EUR",
+        "transitDays": 2,
+        "validFrom": "2027-01-01T00:00:00+01:00"
       },
       {
         "contractScope": "direct",
@@ -1663,10 +3470,30 @@ data:
         "contractScope": "direct",
         "service": "PaqPunto",
         "zone": "azores",
+        "maxWeightKg": 2,
+        "totalCharges": "44.61",
+        "currency": "EUR",
+        "transitDays": 2,
+        "validFrom": "2027-01-01T00:00:00+01:00"
+      },
+      {
+        "contractScope": "direct",
+        "service": "PaqPunto",
+        "zone": "azores",
         "maxWeightKg": 3,
         "totalCharges": "44.73",
         "currency": "EUR",
         "transitDays": 2
+      },
+      {
+        "contractScope": "direct",
+        "service": "PaqPunto",
+        "zone": "azores",
+        "maxWeightKg": 3,
+        "totalCharges": "46.74",
+        "currency": "EUR",
+        "transitDays": 2,
+        "validFrom": "2027-01-01T00:00:00+01:00"
       },
       {
         "contractScope": "direct",
@@ -1681,10 +3508,30 @@ data:
         "contractScope": "direct",
         "service": "PaqPunto",
         "zone": "azores",
+        "maxWeightKg": 4,
+        "totalCharges": "49.43",
+        "currency": "EUR",
+        "transitDays": 2,
+        "validFrom": "2027-01-01T00:00:00+01:00"
+      },
+      {
+        "contractScope": "direct",
+        "service": "PaqPunto",
+        "zone": "azores",
         "maxWeightKg": 5,
         "totalCharges": "50.16",
         "currency": "EUR",
         "transitDays": 2
+      },
+      {
+        "contractScope": "direct",
+        "service": "PaqPunto",
+        "zone": "azores",
+        "maxWeightKg": 5,
+        "totalCharges": "52.42",
+        "currency": "EUR",
+        "transitDays": 2,
+        "validFrom": "2027-01-01T00:00:00+01:00"
       },
       {
         "contractScope": "direct",
@@ -1699,10 +3546,30 @@ data:
         "contractScope": "direct",
         "service": "PaqPunto",
         "zone": "azores",
+        "maxWeightKg": 10,
+        "totalCharges": "67.55",
+        "currency": "EUR",
+        "transitDays": 2,
+        "validFrom": "2027-01-01T00:00:00+01:00"
+      },
+      {
+        "contractScope": "direct",
+        "service": "PaqPunto",
+        "zone": "azores",
         "maxWeightKg": 15,
         "totalCharges": "87.13",
         "currency": "EUR",
         "transitDays": 2
+      },
+      {
+        "contractScope": "direct",
+        "service": "PaqPunto",
+        "zone": "azores",
+        "maxWeightKg": 15,
+        "totalCharges": "91.05",
+        "currency": "EUR",
+        "transitDays": 2,
+        "validFrom": "2027-01-01T00:00:00+01:00"
       },
       {
         "contractScope": "direct",
@@ -1718,11 +3585,33 @@ data:
       {
         "contractScope": "direct",
         "service": "PaqPunto",
+        "zone": "azores",
+        "maxWeightKg": 9999,
+        "totalCharges": "91.05",
+        "baseWeightKg": 15,
+        "additionalKgCharge": "6.01",
+        "currency": "EUR",
+        "transitDays": 2,
+        "validFrom": "2027-01-01T00:00:00+01:00"
+      },
+      {
+        "contractScope": "direct",
+        "service": "PaqPunto",
         "zone": "madeira",
         "maxWeightKg": 1,
         "totalCharges": "40.32",
         "currency": "EUR",
         "transitDays": 2
+      },
+      {
+        "contractScope": "direct",
+        "service": "PaqPunto",
+        "zone": "madeira",
+        "maxWeightKg": 1,
+        "totalCharges": "42.13",
+        "currency": "EUR",
+        "transitDays": 2,
+        "validFrom": "2027-01-01T00:00:00+01:00"
       },
       {
         "contractScope": "direct",
@@ -1737,10 +3626,30 @@ data:
         "contractScope": "direct",
         "service": "PaqPunto",
         "zone": "madeira",
+        "maxWeightKg": 2,
+        "totalCharges": "42.59",
+        "currency": "EUR",
+        "transitDays": 2,
+        "validFrom": "2027-01-01T00:00:00+01:00"
+      },
+      {
+        "contractScope": "direct",
+        "service": "PaqPunto",
+        "zone": "madeira",
         "maxWeightKg": 3,
         "totalCharges": "41.97",
         "currency": "EUR",
         "transitDays": 2
+      },
+      {
+        "contractScope": "direct",
+        "service": "PaqPunto",
+        "zone": "madeira",
+        "maxWeightKg": 3,
+        "totalCharges": "43.86",
+        "currency": "EUR",
+        "transitDays": 2,
+        "validFrom": "2027-01-01T00:00:00+01:00"
       },
       {
         "contractScope": "direct",
@@ -1755,10 +3664,30 @@ data:
         "contractScope": "direct",
         "service": "PaqPunto",
         "zone": "madeira",
+        "maxWeightKg": 4,
+        "totalCharges": "46.01",
+        "currency": "EUR",
+        "transitDays": 2,
+        "validFrom": "2027-01-01T00:00:00+01:00"
+      },
+      {
+        "contractScope": "direct",
+        "service": "PaqPunto",
+        "zone": "madeira",
         "maxWeightKg": 5,
         "totalCharges": "46.33",
         "currency": "EUR",
         "transitDays": 2
+      },
+      {
+        "contractScope": "direct",
+        "service": "PaqPunto",
+        "zone": "madeira",
+        "maxWeightKg": 5,
+        "totalCharges": "48.41",
+        "currency": "EUR",
+        "transitDays": 2,
+        "validFrom": "2027-01-01T00:00:00+01:00"
       },
       {
         "contractScope": "direct",
@@ -1773,10 +3702,30 @@ data:
         "contractScope": "direct",
         "service": "PaqPunto",
         "zone": "madeira",
+        "maxWeightKg": 10,
+        "totalCharges": "67.55",
+        "currency": "EUR",
+        "transitDays": 2,
+        "validFrom": "2027-01-01T00:00:00+01:00"
+      },
+      {
+        "contractScope": "direct",
+        "service": "PaqPunto",
+        "zone": "madeira",
         "maxWeightKg": 15,
         "totalCharges": "79.28",
         "currency": "EUR",
         "transitDays": 2
+      },
+      {
+        "contractScope": "direct",
+        "service": "PaqPunto",
+        "zone": "madeira",
+        "maxWeightKg": 15,
+        "totalCharges": "82.85",
+        "currency": "EUR",
+        "transitDays": 2,
+        "validFrom": "2027-01-01T00:00:00+01:00"
       },
       {
         "contractScope": "direct",
@@ -1792,11 +3741,33 @@ data:
       {
         "contractScope": "direct",
         "service": "PaqPunto",
+        "zone": "madeira",
+        "maxWeightKg": 9999,
+        "totalCharges": "82.85",
+        "baseWeightKg": 15,
+        "additionalKgCharge": "5.93",
+        "currency": "EUR",
+        "transitDays": 2,
+        "validFrom": "2027-01-01T00:00:00+01:00"
+      },
+      {
+        "contractScope": "direct",
+        "service": "PaqPunto",
         "zone": "mallorca",
         "maxWeightKg": 1,
         "totalCharges": "6.76",
         "currency": "EUR",
         "transitDays": 2
+      },
+      {
+        "contractScope": "direct",
+        "service": "PaqPunto",
+        "zone": "mallorca",
+        "maxWeightKg": 1,
+        "totalCharges": "7.06",
+        "currency": "EUR",
+        "transitDays": 2,
+        "validFrom": "2027-01-01T00:00:00+01:00"
       },
       {
         "contractScope": "direct",
@@ -1811,10 +3782,30 @@ data:
         "contractScope": "direct",
         "service": "PaqPunto",
         "zone": "mallorca",
+        "maxWeightKg": 2,
+        "totalCharges": "8.00",
+        "currency": "EUR",
+        "transitDays": 2,
+        "validFrom": "2027-01-01T00:00:00+01:00"
+      },
+      {
+        "contractScope": "direct",
+        "service": "PaqPunto",
+        "zone": "mallorca",
         "maxWeightKg": 3,
         "totalCharges": "8.98",
         "currency": "EUR",
         "transitDays": 2
+      },
+      {
+        "contractScope": "direct",
+        "service": "PaqPunto",
+        "zone": "mallorca",
+        "maxWeightKg": 3,
+        "totalCharges": "9.38",
+        "currency": "EUR",
+        "transitDays": 2,
+        "validFrom": "2027-01-01T00:00:00+01:00"
       },
       {
         "contractScope": "direct",
@@ -1829,10 +3820,30 @@ data:
         "contractScope": "direct",
         "service": "PaqPunto",
         "zone": "mallorca",
+        "maxWeightKg": 4,
+        "totalCharges": "10.05",
+        "currency": "EUR",
+        "transitDays": 2,
+        "validFrom": "2027-01-01T00:00:00+01:00"
+      },
+      {
+        "contractScope": "direct",
+        "service": "PaqPunto",
+        "zone": "mallorca",
         "maxWeightKg": 5,
         "totalCharges": "10.26",
         "currency": "EUR",
         "transitDays": 2
+      },
+      {
+        "contractScope": "direct",
+        "service": "PaqPunto",
+        "zone": "mallorca",
+        "maxWeightKg": 5,
+        "totalCharges": "10.72",
+        "currency": "EUR",
+        "transitDays": 2,
+        "validFrom": "2027-01-01T00:00:00+01:00"
       },
       {
         "contractScope": "direct",
@@ -1847,10 +3858,30 @@ data:
         "contractScope": "direct",
         "service": "PaqPunto",
         "zone": "mallorca",
+        "maxWeightKg": 10,
+        "totalCharges": "14.10",
+        "currency": "EUR",
+        "transitDays": 2,
+        "validFrom": "2027-01-01T00:00:00+01:00"
+      },
+      {
+        "contractScope": "direct",
+        "service": "PaqPunto",
+        "zone": "mallorca",
         "maxWeightKg": 15,
         "totalCharges": "16.72",
         "currency": "EUR",
         "transitDays": 2
+      },
+      {
+        "contractScope": "direct",
+        "service": "PaqPunto",
+        "zone": "mallorca",
+        "maxWeightKg": 15,
+        "totalCharges": "17.47",
+        "currency": "EUR",
+        "transitDays": 2,
+        "validFrom": "2027-01-01T00:00:00+01:00"
       },
       {
         "contractScope": "direct",
@@ -1866,6 +3897,18 @@ data:
       {
         "contractScope": "direct",
         "service": "PaqPunto",
+        "zone": "mallorca",
+        "maxWeightKg": 9999,
+        "totalCharges": "17.47",
+        "baseWeightKg": 15,
+        "additionalKgCharge": "0.64",
+        "currency": "EUR",
+        "transitDays": 2,
+        "validFrom": "2027-01-01T00:00:00+01:00"
+      },
+      {
+        "contractScope": "direct",
+        "service": "PaqPunto",
         "zone": "special",
         "maxWeightKg": 1,
         "totalCharges": "24.22",
@@ -1876,10 +3919,30 @@ data:
         "contractScope": "direct",
         "service": "PaqPunto",
         "zone": "special",
+        "maxWeightKg": 1,
+        "totalCharges": "25.31",
+        "currency": "EUR",
+        "transitDays": 2,
+        "validFrom": "2027-01-01T00:00:00+01:00"
+      },
+      {
+        "contractScope": "direct",
+        "service": "PaqPunto",
+        "zone": "special",
         "maxWeightKg": 2,
         "totalCharges": "24.22",
         "currency": "EUR",
         "transitDays": 2
+      },
+      {
+        "contractScope": "direct",
+        "service": "PaqPunto",
+        "zone": "special",
+        "maxWeightKg": 2,
+        "totalCharges": "25.31",
+        "currency": "EUR",
+        "transitDays": 2,
+        "validFrom": "2027-01-01T00:00:00+01:00"
       },
       {
         "contractScope": "direct",
@@ -1894,10 +3957,30 @@ data:
         "contractScope": "direct",
         "service": "PaqPunto",
         "zone": "special",
+        "maxWeightKg": 3,
+        "totalCharges": "29.13",
+        "currency": "EUR",
+        "transitDays": 2,
+        "validFrom": "2027-01-01T00:00:00+01:00"
+      },
+      {
+        "contractScope": "direct",
+        "service": "PaqPunto",
+        "zone": "special",
         "maxWeightKg": 4,
         "totalCharges": "31.55",
         "currency": "EUR",
         "transitDays": 2
+      },
+      {
+        "contractScope": "direct",
+        "service": "PaqPunto",
+        "zone": "special",
+        "maxWeightKg": 4,
+        "totalCharges": "32.97",
+        "currency": "EUR",
+        "transitDays": 2,
+        "validFrom": "2027-01-01T00:00:00+01:00"
       },
       {
         "contractScope": "direct",
@@ -1912,6 +3995,16 @@ data:
         "contractScope": "direct",
         "service": "PaqPunto",
         "zone": "special",
+        "maxWeightKg": 5,
+        "totalCharges": "36.80",
+        "currency": "EUR",
+        "transitDays": 2,
+        "validFrom": "2027-01-01T00:00:00+01:00"
+      },
+      {
+        "contractScope": "direct",
+        "service": "PaqPunto",
+        "zone": "special",
         "maxWeightKg": 10,
         "totalCharges": "53.56",
         "currency": "EUR",
@@ -1921,10 +4014,30 @@ data:
         "contractScope": "direct",
         "service": "PaqPunto",
         "zone": "special",
+        "maxWeightKg": 10,
+        "totalCharges": "55.97",
+        "currency": "EUR",
+        "transitDays": 2,
+        "validFrom": "2027-01-01T00:00:00+01:00"
+      },
+      {
+        "contractScope": "direct",
+        "service": "PaqPunto",
+        "zone": "special",
         "maxWeightKg": 15,
         "totalCharges": "71.91",
         "currency": "EUR",
         "transitDays": 2
+      },
+      {
+        "contractScope": "direct",
+        "service": "PaqPunto",
+        "zone": "special",
+        "maxWeightKg": 15,
+        "totalCharges": "75.15",
+        "currency": "EUR",
+        "transitDays": 2,
+        "validFrom": "2027-01-01T00:00:00+01:00"
       },
       {
         "contractScope": "direct",
@@ -1939,12 +4052,34 @@ data:
       },
       {
         "contractScope": "direct",
+        "service": "PaqPunto",
+        "zone": "special",
+        "maxWeightKg": 9999,
+        "totalCharges": "75.15",
+        "baseWeightKg": 15,
+        "additionalKgCharge": "3.84",
+        "currency": "EUR",
+        "transitDays": 2,
+        "validFrom": "2027-01-01T00:00:00+01:00"
+      },
+      {
+        "contractScope": "direct",
         "service": "67",
         "zone": "baleares_minor",
         "maxWeightKg": 1,
         "totalCharges": "7.65",
         "currency": "EUR",
         "transitDays": 5
+      },
+      {
+        "contractScope": "direct",
+        "service": "67",
+        "zone": "baleares_minor",
+        "maxWeightKg": 1,
+        "totalCharges": "7.99",
+        "currency": "EUR",
+        "transitDays": 5,
+        "validFrom": "2027-01-01T00:00:00+01:00"
       },
       {
         "contractScope": "direct",
@@ -1959,10 +4094,30 @@ data:
         "contractScope": "direct",
         "service": "67",
         "zone": "baleares_minor",
+        "maxWeightKg": 2,
+        "totalCharges": "9.18",
+        "currency": "EUR",
+        "transitDays": 5,
+        "validFrom": "2027-01-01T00:00:00+01:00"
+      },
+      {
+        "contractScope": "direct",
+        "service": "67",
+        "zone": "baleares_minor",
         "maxWeightKg": 3,
         "totalCharges": "10.35",
         "currency": "EUR",
         "transitDays": 5
+      },
+      {
+        "contractScope": "direct",
+        "service": "67",
+        "zone": "baleares_minor",
+        "maxWeightKg": 3,
+        "totalCharges": "10.82",
+        "currency": "EUR",
+        "transitDays": 5,
+        "validFrom": "2027-01-01T00:00:00+01:00"
       },
       {
         "contractScope": "direct",
@@ -1977,10 +4132,30 @@ data:
         "contractScope": "direct",
         "service": "67",
         "zone": "baleares_minor",
+        "maxWeightKg": 4,
+        "totalCharges": "11.72",
+        "currency": "EUR",
+        "transitDays": 5,
+        "validFrom": "2027-01-01T00:00:00+01:00"
+      },
+      {
+        "contractScope": "direct",
+        "service": "67",
+        "zone": "baleares_minor",
         "maxWeightKg": 5,
         "totalCharges": "12.08",
         "currency": "EUR",
         "transitDays": 5
+      },
+      {
+        "contractScope": "direct",
+        "service": "67",
+        "zone": "baleares_minor",
+        "maxWeightKg": 5,
+        "totalCharges": "12.62",
+        "currency": "EUR",
+        "transitDays": 5,
+        "validFrom": "2027-01-01T00:00:00+01:00"
       },
       {
         "contractScope": "direct",
@@ -1995,10 +4170,30 @@ data:
         "contractScope": "direct",
         "service": "67",
         "zone": "baleares_minor",
+        "maxWeightKg": 10,
+        "totalCharges": "17.15",
+        "currency": "EUR",
+        "transitDays": 5,
+        "validFrom": "2027-01-01T00:00:00+01:00"
+      },
+      {
+        "contractScope": "direct",
+        "service": "67",
+        "zone": "baleares_minor",
         "maxWeightKg": 15,
         "totalCharges": "21.41",
         "currency": "EUR",
         "transitDays": 5
+      },
+      {
+        "contractScope": "direct",
+        "service": "67",
+        "zone": "baleares_minor",
+        "maxWeightKg": 15,
+        "totalCharges": "22.37",
+        "currency": "EUR",
+        "transitDays": 5,
+        "validFrom": "2027-01-01T00:00:00+01:00"
       },
       {
         "contractScope": "direct",
@@ -2014,11 +4209,33 @@ data:
       {
         "contractScope": "direct",
         "service": "67",
+        "zone": "baleares_minor",
+        "maxWeightKg": 9999,
+        "totalCharges": "22.37",
+        "baseWeightKg": 15,
+        "additionalKgCharge": "0.87",
+        "currency": "EUR",
+        "transitDays": 5,
+        "validFrom": "2027-01-01T00:00:00+01:00"
+      },
+      {
+        "contractScope": "direct",
+        "service": "67",
         "zone": "canarias_tnf_lpa",
         "maxWeightKg": 1,
         "totalCharges": "10.49",
         "currency": "EUR",
         "transitDays": 5
+      },
+      {
+        "contractScope": "direct",
+        "service": "67",
+        "zone": "canarias_tnf_lpa",
+        "maxWeightKg": 1,
+        "totalCharges": "10.96",
+        "currency": "EUR",
+        "transitDays": 5,
+        "validFrom": "2027-01-01T00:00:00+01:00"
       },
       {
         "contractScope": "direct",
@@ -2033,10 +4250,30 @@ data:
         "contractScope": "direct",
         "service": "67",
         "zone": "canarias_tnf_lpa",
+        "maxWeightKg": 2,
+        "totalCharges": "15.96",
+        "currency": "EUR",
+        "transitDays": 5,
+        "validFrom": "2027-01-01T00:00:00+01:00"
+      },
+      {
+        "contractScope": "direct",
+        "service": "67",
+        "zone": "canarias_tnf_lpa",
         "maxWeightKg": 3,
         "totalCharges": "19.59",
         "currency": "EUR",
         "transitDays": 5
+      },
+      {
+        "contractScope": "direct",
+        "service": "67",
+        "zone": "canarias_tnf_lpa",
+        "maxWeightKg": 3,
+        "totalCharges": "20.47",
+        "currency": "EUR",
+        "transitDays": 5,
+        "validFrom": "2027-01-01T00:00:00+01:00"
       },
       {
         "contractScope": "direct",
@@ -2051,10 +4288,30 @@ data:
         "contractScope": "direct",
         "service": "67",
         "zone": "canarias_tnf_lpa",
+        "maxWeightKg": 4,
+        "totalCharges": "25.02",
+        "currency": "EUR",
+        "transitDays": 5,
+        "validFrom": "2027-01-01T00:00:00+01:00"
+      },
+      {
+        "contractScope": "direct",
+        "service": "67",
+        "zone": "canarias_tnf_lpa",
         "maxWeightKg": 5,
         "totalCharges": "28.28",
         "currency": "EUR",
         "transitDays": 5
+      },
+      {
+        "contractScope": "direct",
+        "service": "67",
+        "zone": "canarias_tnf_lpa",
+        "maxWeightKg": 5,
+        "totalCharges": "29.55",
+        "currency": "EUR",
+        "transitDays": 5,
+        "validFrom": "2027-01-01T00:00:00+01:00"
       },
       {
         "contractScope": "direct",
@@ -2069,10 +4326,30 @@ data:
         "contractScope": "direct",
         "service": "67",
         "zone": "canarias_tnf_lpa",
+        "maxWeightKg": 10,
+        "totalCharges": "52.57",
+        "currency": "EUR",
+        "transitDays": 5,
+        "validFrom": "2027-01-01T00:00:00+01:00"
+      },
+      {
+        "contractScope": "direct",
+        "service": "67",
+        "zone": "canarias_tnf_lpa",
         "maxWeightKg": 15,
         "totalCharges": "72.48",
         "currency": "EUR",
         "transitDays": 5
+      },
+      {
+        "contractScope": "direct",
+        "service": "67",
+        "zone": "canarias_tnf_lpa",
+        "maxWeightKg": 15,
+        "totalCharges": "75.74",
+        "currency": "EUR",
+        "transitDays": 5,
+        "validFrom": "2027-01-01T00:00:00+01:00"
       },
       {
         "contractScope": "direct",
@@ -2088,11 +4365,33 @@ data:
       {
         "contractScope": "direct",
         "service": "67",
+        "zone": "canarias_tnf_lpa",
+        "maxWeightKg": 9999,
+        "totalCharges": "75.74",
+        "baseWeightKg": 15,
+        "additionalKgCharge": "4.38",
+        "currency": "EUR",
+        "transitDays": 5,
+        "validFrom": "2027-01-01T00:00:00+01:00"
+      },
+      {
+        "contractScope": "direct",
+        "service": "67",
         "zone": "canarias_minor",
         "maxWeightKg": 1,
         "totalCharges": "11.53",
         "currency": "EUR",
         "transitDays": 5
+      },
+      {
+        "contractScope": "direct",
+        "service": "67",
+        "zone": "canarias_minor",
+        "maxWeightKg": 1,
+        "totalCharges": "12.05",
+        "currency": "EUR",
+        "transitDays": 5,
+        "validFrom": "2027-01-01T00:00:00+01:00"
       },
       {
         "contractScope": "direct",
@@ -2107,10 +4406,30 @@ data:
         "contractScope": "direct",
         "service": "67",
         "zone": "canarias_minor",
+        "maxWeightKg": 2,
+        "totalCharges": "17.56",
+        "currency": "EUR",
+        "transitDays": 5,
+        "validFrom": "2027-01-01T00:00:00+01:00"
+      },
+      {
+        "contractScope": "direct",
+        "service": "67",
+        "zone": "canarias_minor",
         "maxWeightKg": 3,
         "totalCharges": "21.56",
         "currency": "EUR",
         "transitDays": 5
+      },
+      {
+        "contractScope": "direct",
+        "service": "67",
+        "zone": "canarias_minor",
+        "maxWeightKg": 3,
+        "totalCharges": "22.53",
+        "currency": "EUR",
+        "transitDays": 5,
+        "validFrom": "2027-01-01T00:00:00+01:00"
       },
       {
         "contractScope": "direct",
@@ -2125,10 +4444,30 @@ data:
         "contractScope": "direct",
         "service": "67",
         "zone": "canarias_minor",
+        "maxWeightKg": 4,
+        "totalCharges": "27.55",
+        "currency": "EUR",
+        "transitDays": 5,
+        "validFrom": "2027-01-01T00:00:00+01:00"
+      },
+      {
+        "contractScope": "direct",
+        "service": "67",
+        "zone": "canarias_minor",
         "maxWeightKg": 5,
         "totalCharges": "31.11",
         "currency": "EUR",
         "transitDays": 5
+      },
+      {
+        "contractScope": "direct",
+        "service": "67",
+        "zone": "canarias_minor",
+        "maxWeightKg": 5,
+        "totalCharges": "32.51",
+        "currency": "EUR",
+        "transitDays": 5,
+        "validFrom": "2027-01-01T00:00:00+01:00"
       },
       {
         "contractScope": "direct",
@@ -2143,10 +4482,30 @@ data:
         "contractScope": "direct",
         "service": "67",
         "zone": "canarias_minor",
+        "maxWeightKg": 10,
+        "totalCharges": "57.83",
+        "currency": "EUR",
+        "transitDays": 5,
+        "validFrom": "2027-01-01T00:00:00+01:00"
+      },
+      {
+        "contractScope": "direct",
+        "service": "67",
+        "zone": "canarias_minor",
         "maxWeightKg": 15,
         "totalCharges": "79.74",
         "currency": "EUR",
         "transitDays": 5
+      },
+      {
+        "contractScope": "direct",
+        "service": "67",
+        "zone": "canarias_minor",
+        "maxWeightKg": 15,
+        "totalCharges": "83.33",
+        "currency": "EUR",
+        "transitDays": 5,
+        "validFrom": "2027-01-01T00:00:00+01:00"
       },
       {
         "contractScope": "direct",
@@ -2162,11 +4521,33 @@ data:
       {
         "contractScope": "direct",
         "service": "67",
+        "zone": "canarias_minor",
+        "maxWeightKg": 9999,
+        "totalCharges": "83.33",
+        "baseWeightKg": 15,
+        "additionalKgCharge": "4.82",
+        "currency": "EUR",
+        "transitDays": 5,
+        "validFrom": "2027-01-01T00:00:00+01:00"
+      },
+      {
+        "contractScope": "direct",
+        "service": "67",
         "zone": "azores",
         "maxWeightKg": 1,
         "totalCharges": "44.54",
         "currency": "EUR",
         "transitDays": 5
+      },
+      {
+        "contractScope": "direct",
+        "service": "67",
+        "zone": "azores",
+        "maxWeightKg": 1,
+        "totalCharges": "46.54",
+        "currency": "EUR",
+        "transitDays": 5,
+        "validFrom": "2027-01-01T00:00:00+01:00"
       },
       {
         "contractScope": "direct",
@@ -2181,10 +4562,30 @@ data:
         "contractScope": "direct",
         "service": "67",
         "zone": "azores",
+        "maxWeightKg": 2,
+        "totalCharges": "47.90",
+        "currency": "EUR",
+        "transitDays": 5,
+        "validFrom": "2027-01-01T00:00:00+01:00"
+      },
+      {
+        "contractScope": "direct",
+        "service": "67",
+        "zone": "azores",
         "maxWeightKg": 3,
         "totalCharges": "48.02",
         "currency": "EUR",
         "transitDays": 5
+      },
+      {
+        "contractScope": "direct",
+        "service": "67",
+        "zone": "azores",
+        "maxWeightKg": 3,
+        "totalCharges": "50.18",
+        "currency": "EUR",
+        "transitDays": 5,
+        "validFrom": "2027-01-01T00:00:00+01:00"
       },
       {
         "contractScope": "direct",
@@ -2199,10 +4600,30 @@ data:
         "contractScope": "direct",
         "service": "67",
         "zone": "azores",
+        "maxWeightKg": 4,
+        "totalCharges": "53.08",
+        "currency": "EUR",
+        "transitDays": 5,
+        "validFrom": "2027-01-01T00:00:00+01:00"
+      },
+      {
+        "contractScope": "direct",
+        "service": "67",
+        "zone": "azores",
         "maxWeightKg": 5,
         "totalCharges": "53.86",
         "currency": "EUR",
         "transitDays": 5
+      },
+      {
+        "contractScope": "direct",
+        "service": "67",
+        "zone": "azores",
+        "maxWeightKg": 5,
+        "totalCharges": "56.28",
+        "currency": "EUR",
+        "transitDays": 5,
+        "validFrom": "2027-01-01T00:00:00+01:00"
       },
       {
         "contractScope": "direct",
@@ -2217,10 +4638,30 @@ data:
         "contractScope": "direct",
         "service": "67",
         "zone": "azores",
+        "maxWeightKg": 10,
+        "totalCharges": "79.11",
+        "currency": "EUR",
+        "transitDays": 5,
+        "validFrom": "2027-01-01T00:00:00+01:00"
+      },
+      {
+        "contractScope": "direct",
+        "service": "67",
+        "zone": "azores",
         "maxWeightKg": 15,
         "totalCharges": "93.55",
         "currency": "EUR",
         "transitDays": 5
+      },
+      {
+        "contractScope": "direct",
+        "service": "67",
+        "zone": "azores",
+        "maxWeightKg": 15,
+        "totalCharges": "97.76",
+        "currency": "EUR",
+        "transitDays": 5,
+        "validFrom": "2027-01-01T00:00:00+01:00"
       },
       {
         "contractScope": "direct",
@@ -2236,11 +4677,33 @@ data:
       {
         "contractScope": "direct",
         "service": "67",
+        "zone": "azores",
+        "maxWeightKg": 9999,
+        "totalCharges": "97.76",
+        "baseWeightKg": 15,
+        "additionalKgCharge": "6.45",
+        "currency": "EUR",
+        "transitDays": 5,
+        "validFrom": "2027-01-01T00:00:00+01:00"
+      },
+      {
+        "contractScope": "direct",
+        "service": "67",
         "zone": "madeira",
         "maxWeightKg": 1,
         "totalCharges": "43.29",
         "currency": "EUR",
         "transitDays": 5
+      },
+      {
+        "contractScope": "direct",
+        "service": "67",
+        "zone": "madeira",
+        "maxWeightKg": 1,
+        "totalCharges": "45.24",
+        "currency": "EUR",
+        "transitDays": 5,
+        "validFrom": "2027-01-01T00:00:00+01:00"
       },
       {
         "contractScope": "direct",
@@ -2255,10 +4718,30 @@ data:
         "contractScope": "direct",
         "service": "67",
         "zone": "madeira",
+        "maxWeightKg": 2,
+        "totalCharges": "45.74",
+        "currency": "EUR",
+        "transitDays": 5,
+        "validFrom": "2027-01-01T00:00:00+01:00"
+      },
+      {
+        "contractScope": "direct",
+        "service": "67",
+        "zone": "madeira",
         "maxWeightKg": 3,
         "totalCharges": "45.06",
         "currency": "EUR",
         "transitDays": 5
+      },
+      {
+        "contractScope": "direct",
+        "service": "67",
+        "zone": "madeira",
+        "maxWeightKg": 3,
+        "totalCharges": "47.09",
+        "currency": "EUR",
+        "transitDays": 5,
+        "validFrom": "2027-01-01T00:00:00+01:00"
       },
       {
         "contractScope": "direct",
@@ -2273,10 +4756,30 @@ data:
         "contractScope": "direct",
         "service": "67",
         "zone": "madeira",
+        "maxWeightKg": 4,
+        "totalCharges": "49.41",
+        "currency": "EUR",
+        "transitDays": 5,
+        "validFrom": "2027-01-01T00:00:00+01:00"
+      },
+      {
+        "contractScope": "direct",
+        "service": "67",
+        "zone": "madeira",
         "maxWeightKg": 5,
         "totalCharges": "49.75",
         "currency": "EUR",
         "transitDays": 5
+      },
+      {
+        "contractScope": "direct",
+        "service": "67",
+        "zone": "madeira",
+        "maxWeightKg": 5,
+        "totalCharges": "51.99",
+        "currency": "EUR",
+        "transitDays": 5,
+        "validFrom": "2027-01-01T00:00:00+01:00"
       },
       {
         "contractScope": "direct",
@@ -2291,10 +4794,30 @@ data:
         "contractScope": "direct",
         "service": "67",
         "zone": "madeira",
+        "maxWeightKg": 10,
+        "totalCharges": "72.52",
+        "currency": "EUR",
+        "transitDays": 5,
+        "validFrom": "2027-01-01T00:00:00+01:00"
+      },
+      {
+        "contractScope": "direct",
+        "service": "67",
+        "zone": "madeira",
         "maxWeightKg": 15,
         "totalCharges": "85.12",
         "currency": "EUR",
         "transitDays": 5
+      },
+      {
+        "contractScope": "direct",
+        "service": "67",
+        "zone": "madeira",
+        "maxWeightKg": 15,
+        "totalCharges": "88.95",
+        "currency": "EUR",
+        "transitDays": 5,
+        "validFrom": "2027-01-01T00:00:00+01:00"
       },
       {
         "contractScope": "direct",
@@ -2310,11 +4833,33 @@ data:
       {
         "contractScope": "direct",
         "service": "67",
+        "zone": "madeira",
+        "maxWeightKg": 9999,
+        "totalCharges": "88.95",
+        "baseWeightKg": 15,
+        "additionalKgCharge": "6.36",
+        "currency": "EUR",
+        "transitDays": 5,
+        "validFrom": "2027-01-01T00:00:00+01:00"
+      },
+      {
+        "contractScope": "direct",
+        "service": "67",
         "zone": "mallorca",
         "maxWeightKg": 1,
         "totalCharges": "7.26",
         "currency": "EUR",
         "transitDays": 5
+      },
+      {
+        "contractScope": "direct",
+        "service": "67",
+        "zone": "mallorca",
+        "maxWeightKg": 1,
+        "totalCharges": "7.59",
+        "currency": "EUR",
+        "transitDays": 5,
+        "validFrom": "2027-01-01T00:00:00+01:00"
       },
       {
         "contractScope": "direct",
@@ -2329,10 +4874,30 @@ data:
         "contractScope": "direct",
         "service": "67",
         "zone": "mallorca",
+        "maxWeightKg": 2,
+        "totalCharges": "8.59",
+        "currency": "EUR",
+        "transitDays": 5,
+        "validFrom": "2027-01-01T00:00:00+01:00"
+      },
+      {
+        "contractScope": "direct",
+        "service": "67",
+        "zone": "mallorca",
         "maxWeightKg": 3,
         "totalCharges": "9.64",
         "currency": "EUR",
         "transitDays": 5
+      },
+      {
+        "contractScope": "direct",
+        "service": "67",
+        "zone": "mallorca",
+        "maxWeightKg": 3,
+        "totalCharges": "10.07",
+        "currency": "EUR",
+        "transitDays": 5,
+        "validFrom": "2027-01-01T00:00:00+01:00"
       },
       {
         "contractScope": "direct",
@@ -2347,10 +4912,30 @@ data:
         "contractScope": "direct",
         "service": "67",
         "zone": "mallorca",
+        "maxWeightKg": 4,
+        "totalCharges": "10.79",
+        "currency": "EUR",
+        "transitDays": 5,
+        "validFrom": "2027-01-01T00:00:00+01:00"
+      },
+      {
+        "contractScope": "direct",
+        "service": "67",
+        "zone": "mallorca",
         "maxWeightKg": 5,
         "totalCharges": "11.02",
         "currency": "EUR",
         "transitDays": 5
+      },
+      {
+        "contractScope": "direct",
+        "service": "67",
+        "zone": "mallorca",
+        "maxWeightKg": 5,
+        "totalCharges": "11.52",
+        "currency": "EUR",
+        "transitDays": 5,
+        "validFrom": "2027-01-01T00:00:00+01:00"
       },
       {
         "contractScope": "direct",
@@ -2365,10 +4950,30 @@ data:
         "contractScope": "direct",
         "service": "67",
         "zone": "mallorca",
+        "maxWeightKg": 10,
+        "totalCharges": "15.13",
+        "currency": "EUR",
+        "transitDays": 5,
+        "validFrom": "2027-01-01T00:00:00+01:00"
+      },
+      {
+        "contractScope": "direct",
+        "service": "67",
+        "zone": "mallorca",
         "maxWeightKg": 15,
         "totalCharges": "17.95",
         "currency": "EUR",
         "transitDays": 5
+      },
+      {
+        "contractScope": "direct",
+        "service": "67",
+        "zone": "mallorca",
+        "maxWeightKg": 15,
+        "totalCharges": "18.76",
+        "currency": "EUR",
+        "transitDays": 5,
+        "validFrom": "2027-01-01T00:00:00+01:00"
       },
       {
         "contractScope": "direct",
@@ -2380,6 +4985,18 @@ data:
         "additionalKgCharge": "0.65",
         "currency": "EUR",
         "transitDays": 5
+      },
+      {
+        "contractScope": "direct",
+        "service": "67",
+        "zone": "mallorca",
+        "maxWeightKg": 9999,
+        "totalCharges": "18.76",
+        "baseWeightKg": 15,
+        "additionalKgCharge": "0.68",
+        "currency": "EUR",
+        "transitDays": 5,
+        "validFrom": "2027-01-01T00:00:00+01:00"
       }
     ]
 ---
