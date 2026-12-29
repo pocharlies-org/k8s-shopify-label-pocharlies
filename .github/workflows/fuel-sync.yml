@@ -23,7 +23,7 @@ concurrency:
 
 jobs:
   sync:
-    runs-on: arc-k8s-light
+    runs-on: arc-k8s-sauvage
     steps:
       - uses: actions/checkout@v4
       - name: pdftotext
