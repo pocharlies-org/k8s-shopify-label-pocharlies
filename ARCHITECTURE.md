@@ -26,6 +26,7 @@ Un manifest por responsabilidad; CronJobs: `tracking-poll`, `notification-digest
 
 ## Decisiones y trampas
 
+- Tarifa CEX con vigencia (SKIRM-1024): `k8s/cex-config.yaml` lleva las 252 filas de 2026 y, por cada una, su gemela con `validFrom: 2027-01-01T00:00:00+01:00` y los importes (`totalCharges`, `additionalKgCharge`) × 1,045 redondeados a céntimo, generadas por `scripts/generate-cex-rate-table.py`. El adaptador CEX elige la fila vigente en cada `/rate` (`ratesInForce`); una imagen anterior ignora `validFrom` y cotiza la más barata (la de 2026), así que la subida solo entra cuando se fija la imagen que lo soporta. El margen (10 %), el IVA, el combustible y demás suplementos se aplican encima y no salen de esta tabla; los precios de respaldo (`BACKUP_TABLES` de shopify-app), UPS y Correos tampoco.
 - `labels-ups-adapter` no tiene autenticación: en `skirmshop.e-dani.com` solo es público `/labels-ups/health`; el resto de `/labels-ups` da 403 (`deny-public`) y el cluster lo llama por su Service (SKIRM-970). Activar Track Alert de UPS (`UPS_TRACK_ALERT_CALLBACK_URL`, hoy sin valor) exige abrir `/labels-ups/track-alert`.
 - `OPS_TELEGRAM_ENABLED=false` y `CORREOS_ENABLED=true` en el Deployment de la app (gates de funcionalidad).
 - Informes `docs/*valkey*` documentan retención y limpieza de Valkey (2026-07-01).
