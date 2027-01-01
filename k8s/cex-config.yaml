@@ -5010,14 +5010,14 @@ metadata:
   name: labels-cex-surcharges
   namespace: skirmshop
   annotations:
-    skirmshop.labels/loaded-at: "2026-12-01"
-    skirmshop.labels/fuel-source: "CEX tramo contractual - MITECO octubre 2026: gasóleo automoción 189,43 c€/l → 12.4 %"
+    skirmshop.labels/loaded-at: "2027-01-01"
+    skirmshop.labels/fuel-source: "CEX tramo contractual - MITECO noviembre 2026: gasóleo automoción 181,58 c€/l → 11.2 %"
 data:
   surcharges.json: |
     {
-      "fuel_surcharge_pct": 12.4,
-      "fuel_surcharge_effective_from": "2026-12-01",
-      "fuel_surcharge_source": "CEX tramo contractual - MITECO octubre 2026: gasóleo automoción 189,43 c€/l → 12.4 % - miteco:2026-10",
+      "fuel_surcharge_pct": 11.2,
+      "fuel_surcharge_effective_from": "2027-01-01",
+      "fuel_surcharge_source": "CEX tramo contractual - MITECO noviembre 2026: gasóleo automoción 181,58 c€/l → 11.2 % - miteco:2026-11",
       "portugal_supplement_eur": 0.3,
       "saturday_delivery_supplement_eur": 3.0,
       "dua_importacion_canarias_eur": 16.0,
